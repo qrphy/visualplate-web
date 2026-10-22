@@ -66,28 +66,27 @@
 
             <div class="phone">
               <img
-                src="/screens/scan.png"
-                width="786"
-                height="1704"
+                src="/screens/scan-current.webp"
+                width="1206"
+                height="2622"
                 alt="Visual Plate Scan screen showing the chef, a menu, and the Scan a menu button"
                 fetchpriority="high"
               />
-              <div class="phone-island" aria-hidden="true"></div>
               <svg
                 class="menu-scan-overlay"
-                viewBox="0 0 786 1704"
+                viewBox="0 0 942 2048"
                 aria-hidden="true"
                 focusable="false"
               >
                 <defs>
                   <clipPath id="menu-paper-clip">
                     <path
-                      d="M232 708 L470 686 L487 838 L460 858 L460 968 L261 986 Z"
+                      d="M266 809 L580 779 L598 970 L557 1000 L560 1145 L299 1171 Z"
                     />
                   </clipPath>
                 </defs>
                 <g clip-path="url(#menu-paper-clip)">
-                  <path class="demo-line" d="M200 710 L520 676" />
+                  <path class="demo-line" d="M240 820 L620 780" />
                 </g>
               </svg>
             </div>
@@ -112,64 +111,43 @@
             Keep your favorites</span
           >
         </div>
-        <section
-          class="how-section section wrap"
-          id="how-it-works"
-          aria-labelledby="how-title"
-        >
-          <div class="section-heading">
-            <h2 id="how-title">From menu to dish details.</h2>
+        <section class="feature-tour section wrap" id="how-it-works" aria-labelledby="how-title">
+          <div class="section-heading"><h2 id="how-title">From menu to meal,<br>before you order.</h2><p>A little curiosity. A much clearer choice.</p></div>
+          <div class="tour-layout">
+            <figure class="tour-preview" aria-label="Visual Plate app preview">
+              <div class="tour-device"><img id="tour-screen" src="/screens/scan-current.webp" width="1206" height="2622" alt="Scan screen with camera and photo upload actions" loading="lazy"></div>
+              <figcaption id="tour-caption" aria-live="polite">Scan the menu</figcaption>
+            </figure>
+            <div class="tour-features" aria-label="Explore Visual Plate features">
+              <article class="tour-feature is-active" data-screen="/screens/scan-current.webp" data-alt="Scan screen with camera and photo upload actions">
+                <button class="tour-select" type="button" aria-pressed="true" aria-controls="tour-screen"><span>Scan the menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <h3 class="tour-mobile-title">Scan the menu</h3><p>Take a menu photo or choose one from your gallery. Your next discovery starts with a menu.</p>
+                <div class="tour-mobile-device"><img src="/screens/scan-current.webp" width="1206" height="2622" alt="Scan screen with camera and photo upload actions" loading="lazy"></div>
+              </article>
+              <article class="tour-feature" data-screen="/screens/results-current.webp" data-alt="Menu results with Tacos al pastor, Enchiladas verdes and Chilaquiles">
+                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>See the dishes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <h3 class="tour-mobile-title">See the dishes</h3><p>Explore dish images and short descriptions before you decide what to order.</p>
+                <div class="tour-mobile-device"><img src="/screens/results-current.webp" width="1206" height="2622" alt="Menu results with Tacos al pastor, Enchiladas verdes and Chilaquiles" loading="lazy"></div>
+              </article>
+              <article class="tour-feature" data-screen="/screens/detail-current.webp" data-alt="Tacos al pastor detail with its photo, description and typical ingredients">
+                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>Understand your order</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <h3 class="tour-mobile-title">Understand your order</h3><p>Get to know typical ingredients, origins and flavours. Confirm restaurant-specific ingredients and allergens with staff.</p>
+                <div class="tour-mobile-device"><img src="/screens/detail-current.webp" width="1206" height="2622" alt="Tacos al pastor detail with its photo, description and typical ingredients" loading="lazy"></div>
+              </article>
+              <article class="tour-feature" data-screen="/screens/library-current.webp" data-alt="Saved Library showing discovered dishes and their photos">
+                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>Keep your discoveries</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <h3 class="tour-mobile-title">Keep your discoveries</h3><p>Save favourites and revisit the dish results you have already opened in your Library.</p>
+                <div class="tour-mobile-device"><img src="/screens/library-current.webp" width="1206" height="2622" alt="Saved Library showing discovered dishes and their photos" loading="lazy"></div>
+              </article>
+            </div>
           </div>
-          <div class="steps">
-            <article class="step">
-              <div class="step-art art-menu" aria-hidden="true">
-                <div class="paper-menu">
-                  <span>THE MENU</span><i></i><b>Dish name</b><i></i
-                  ><b>Description</b><i></i><b>Price</b>
-                  <div class="scan-corners"><i></i><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="step-heading">
-                <span>01</span>
-                <h3>Scan a menu</h3>
-              </div>
-              <p>Take a menu photo or choose one from your gallery.</p>
-            </article>
-            <article class="step">
-              <div class="step-art art-dishes" aria-hidden="true">
-                <div class="dish-ticket">
-                  <small>DISH DETAILS</small><strong>Dish name</strong
-                  ><span class="ticket-rule"></span
-                  ><span>Description and ingredients</span
-                  ><span class="ticket-label">MENU RESULT</span>
-                </div>
-              </div>
-              <div class="step-heading">
-                <span>02</span>
-                <h3>View dish details</h3>
-              </div>
-              <p>See images and descriptions of the dishes on the menu.</p>
-            </article>
-            <article class="step">
-              <div class="step-art art-library" aria-hidden="true">
-                <div class="mini-library">
-                  <span class="mini-book">♡</span><strong>Saved dishes</strong>
-                  <div><span>Scan history</span><b>3</b></div>
-                  <div><span>Favorites</span><b>♡</b></div>
-                  <span class="mini-library-note"
-                    >Previously opened results</span
-                  >
-                </div>
-              </div>
-              <div class="step-heading">
-                <span>03</span>
-                <h3>Save your favorites</h3>
-              </div>
-              <p>
-                Keep favorites in your Library and return to the dish results
-                you’ve already opened.
-              </p>
-            </article>
+        </section>
+        <section class="benefits-section section wrap" aria-labelledby="benefits-title">
+          <div class="section-heading"><h2 id="benefits-title">A better way to explore the menu.</h2><p>For the unfamiliar names and the dishes worth remembering.</p></div>
+          <div class="benefit-grid">
+            <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12V5h7m8 0h7v7m0 8v7h-7M12 27H5v-7m6-4 4 4 7-8"/></svg><h3>Order with confidence.</h3><p>Put a picture and a description to an unfamiliar dish before you order.</p></article>
+            <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m21 11-3 7-7 3 3-7 7-3Z"/></svg><h3>Go beyond the familiar.</h3><p>Find something new to try, even when you don’t recognise the name.</p></article>
+            <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v23l-7-5-7 5V5Z"/></svg><h3>Remember the good ones.</h3><p>Keep your favourite discoveries together, ready for your next visit.</p></article>
           </div>
         </section>
         <section

@@ -12,7 +12,7 @@ Visual Plate is an iPhone app for exploring unfamiliar dishes. Take a menu photo
 Eligible new accounts receive a **one-time allowance for 5 dish results**. The allowance counts opened dishes, not menu photos; it is not a recurring subscription trial. Standard includes **100 dish results for US$4.99/month**; Plus includes **300 for US$9.99/month**. Both plans include the same features, including all profile characters and app icons. Allowances renew each billing period without rollover. Local App Store prices may vary. Subscriptions and purchase restoration are handled inside the iPhone app.
 
 <p align="center">
-  <img src="public/screens/scan.png" width="280" alt="Visual Plate Scan screen offering five free dish results">
+  <img src="public/screens/scan-current.webp" width="280" alt="Visual Plate Scan screen offering five free dish results">
 </p>
 
 ## What this repository contains
@@ -62,3 +62,13 @@ For app, account, subscription or privacy questions, contact [visualplate800@gma
 ### Legal documents
 
 Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: visualplate800@gmail.com.
+
+### Website screen capture — 22 October 2026
+
+The Scan image was captured from the installed iPhone 18 Pro simulator app, build 2392, using the current MVP shell. It includes the native floating Scan / Library / Profile tab bar. `scan-current.webp` is a lossless 1206 × 2622 export; `scan.png` is the matching source capture. The website scan overlay is aligned to this capture.
+
+### Feature tour — 22 October 2026
+
+The four-screen tour uses current Scan, menu results, dish detail and saved Library views. The latter three were exported from the existing `vp-store-capture-final.xcresult` app capture run (attachments `08-menu-results`, `03-tacos-detail`, `02-library-saved`), preserving actual catalog photos and UI. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile and JavaScript-disabled pages show every screen alongside its description. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
+
+Validation: `npm run check`, `npm run build`, and Playwright at 320, 390, 768 and 1440 px; no horizontal overflow, all four desktop selections, keyboard activation, mobile screen visibility and no-JavaScript fallback verified. Existing immutable legal hashes pass the build gate.

@@ -69,3 +69,26 @@ document.addEventListener("keydown", (event) => {
   }
 });
 window.matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
+
+// Explicit selection only; no automatic screen rotation or recognition requests.
+const featureTour = document.querySelector(".feature-tour");
+if (featureTour) {
+  const screen = featureTour.querySelector("#tour-screen");
+  const caption = featureTour.querySelector("#tour-caption");
+  const features = [...featureTour.querySelectorAll(".tour-feature")];
+  if (screen && caption && features.length) {
+    featureTour.classList.add("tour-enhanced");
+    features.forEach((feature) => {
+      feature.querySelector(".tour-select").addEventListener("click", () => {
+        features.forEach((item) => {
+          const selected = item === feature;
+          item.classList.toggle("is-active", selected);
+          item.querySelector(".tour-select").setAttribute("aria-pressed", String(selected));
+        });
+        screen.src = feature.dataset.screen;
+        screen.alt = feature.dataset.alt;
+        caption.textContent = feature.querySelector(".tour-select span").textContent;
+      });
+    });
+  }
+}
