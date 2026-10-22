@@ -70,25 +70,44 @@ document.addEventListener("keydown", (event) => {
 });
 window.matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
 
-// Explicit selection only; no automatic screen rotation or recognition requests.
+// Cards and pagination share one selection across desktop and mobile.
 const featureTour = document.querySelector(".feature-tour");
 if (featureTour) {
   const screen = featureTour.querySelector("#tour-screen");
   const caption = featureTour.querySelector("#tour-caption");
   const features = [...featureTour.querySelectorAll(".tour-feature")];
-  if (screen && caption && features.length) {
-    featureTour.classList.add("tour-enhanced");
-    features.forEach((feature) => {
-      feature.querySelector(".tour-select").addEventListener("click", () => {
-        features.forEach((item) => {
-          const selected = item === feature;
-          item.classList.toggle("is-active", selected);
-          item.querySelector(".tour-select").setAttribute("aria-pressed", String(selected));
-        });
-        screen.src = feature.dataset.screen;
-        screen.alt = feature.dataset.alt;
-        caption.textContent = feature.querySelector(".tour-select span").textContent;
+  const dots = [...featureTour.querySelectorAll(".tour-dot")];
+  const pagination = featureTour.querySelector(".tour-pagination");
+  if (screen && caption && features.length && dots.length === features.length) {
+    const selectFeature = (index) => {
+      features.forEach((item, itemIndex) => {
+        const selected = itemIndex === index;
+        item.classList.toggle("is-active", selected);
+        item.querySelector(".tour-select").setAttribute("aria-pressed", String(selected));
+        dots[itemIndex].setAttribute("aria-pressed", String(selected));
       });
+      const feature = features[index];
+      screen.src = feature.dataset.screen;
+      screen.alt = feature.dataset.alt;
+      caption.textContent = feature.querySelector(".tour-select span").textContent;
+    };
+    features.forEach((feature, index) => {
+      feature.querySelector(".tour-select").addEventListener("click", () => selectFeature(index));
+      dots[index].addEventListener("click", () => selectFeature(index));
     });
+    pagination.addEventListener("keydown", (event) => {
+      const index = dots.indexOf(event.target);
+      if (index < 0) return;
+      let next;
+      if (event.key === "ArrowRight") next = (index + 1) % dots.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + dots.length) % dots.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = dots.length - 1;
+      else return;
+      event.preventDefault();
+      selectFeature(next);
+      dots[next].focus();
+    });
+    featureTour.classList.add("tour-enhanced");
   }
 }

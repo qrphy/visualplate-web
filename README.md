@@ -69,6 +69,8 @@ The Scan image was captured from the installed iPhone 18 Pro simulator app, buil
 
 ### Feature tour — 22 October 2026
 
-The four-screen tour uses current Scan, menu results, dish detail and saved Library views. The latter three were exported from the existing `vp-store-capture-final.xcresult` app capture run (attachments `08-menu-results`, `03-tacos-detail`, `02-library-saved`), preserving actual catalog photos and UI. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile and JavaScript-disabled pages show every screen alongside its description. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
+The four-screen tour uses current Scan, menu results, dish detail and saved Library views. The latter three were exported from the existing `vp-store-capture-final.xcresult` app capture run (attachments `08-menu-results`, `03-tacos-detail`, `02-library-saved`), preserving actual catalog photos and UI. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile uses the same single screen with four selection dots and the selected description. JavaScript-disabled pages retain all four screens alongside their descriptions. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
 
 Validation: `npm run check`, `npm run build`, and Playwright at 320, 390, 768 and 1440 px; no horizontal overflow, all four desktop selections, keyboard activation, mobile screen visibility and no-JavaScript fallback verified. Existing immutable legal hashes pass the build gate.
+
+The tour pagination works on desktop and mobile, shares selection with desktop feature cards and supports Left/Right, Home and End keys. There is no automatic rotation.
