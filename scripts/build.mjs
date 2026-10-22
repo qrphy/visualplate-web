@@ -67,7 +67,7 @@ await cp(new URL("src/site.js", root), new URL("site.js", out));
 await writeFile(new URL("index.html", out), home);
 const support = `<p>${escape(content.support.body)}</p><p><a href="mailto:${escape(content.support.email)}">${escape(content.support.email)}</a></p><ul>${content.support.topics.map((topic) => `<li>${escape(topic)}</li>`).join("")}</ul><p>You can manage an Apple subscription in your Apple account settings. Include a description of the issue when asking about purchase restoration.</p>`;
 const legalVersion = "2026-10-21";
-const privacyVersion = "2026-10-22-google";
+const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
 const legalTitles = { terms: "Terms of Use", privacy: "Privacy Policy", analytics: "Analytics Notice", "photo-improvement": "Photo Improvement Notice", "ai-processing": "AI Processing Notice" };
@@ -75,7 +75,7 @@ const routes = [["support", "How can we help?", support]];
 const legalBodies = {};
 for (const [slug, title] of Object.entries(legalTitles)) {
   const markdown = await readFile(new URL(`src/legal/${slug === "privacy" ? privacyVersion : legalVersion}/${slug}.md`, root), "utf8");
-  if (!markdown.includes(slug === "privacy" ? "Effective: 22 October 2026" : "Effective: 21 October 2026") || /release-candidate|\[BEFORE PUBLICATION\]/.test(markdown)) throw new Error(`Unreleased legal document: ${slug}`);
+  if (!markdown.includes(slug === "privacy" ? "Effective: 23 October 2026" : "Effective: 21 October 2026") || /release-candidate|\[BEFORE PUBLICATION\]/.test(markdown)) throw new Error(`Unreleased legal document: ${slug}`);
   const body = marked.parse(markdown.replace(/^# .*\n/, ""));
   legalBodies[slug] = body;
   routes.push([slug, title, body]);
