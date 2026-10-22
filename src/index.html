@@ -198,13 +198,15 @@
           aria-labelledby="plans-title"
         >
           <div class="section-heading">
-            <h2 id="plans-title">Two monthly plans.</h2>
+            <h2 id="plans-title">{{PLAN_TITLE}}</h2>
             <p>
-              Your first 5 dish results are free with an eligible new
-              account.<br />Then choose a monthly plan inside the app.
+              {{PLAN_BODY}}
             </p>
           </div>
+          <p class="plan-free-note">Start with 5 free dishes with an eligible new account. Choose a plan in the app when you’re ready.</p>
           <div class="plan-grid">{{PLANS}}</div>
+          {{SHARED_FEATURES}}
+          <p class="plan-count-note">One dish means one opened dish result, not one menu photo.</p>
           <p class="plan-note">
             US launch prices. Local App Store prices may vary. Subscriptions
             renew monthly unless canceled. Allowances reset each billing period;

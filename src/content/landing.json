@@ -50,8 +50,8 @@
     ]
   },
   "plans": {
-    "title": "Two monthly plans.",
-    "body": "Two monthly options. Subscribe in the app.",
+    "title": "Make room for more discoveries.",
+    "body": "Every feature, whichever plan you choose. Choose how much you’d like to discover.",
     "items": [
       {
         "id": "entry",
@@ -62,11 +62,13 @@
         "currency": "USD",
         "billingPeriod": "month",
         "features": [
-          "Dish images and descriptions",
-          "Typical ingredients and available nutrition notes",
-          "Revisit and save opened results in Library",
-          "All profile characters and app icons"
-        ]
+          "See dish photos and understand what’s on the menu",
+          "Explore typical ingredients, origins and available nutrition notes",
+          "Save favourites and revisit opened dishes in your Library",
+          "Make it yours with all profile characters and app icons"
+        ],
+        "audience": "For a few new favourites.",
+        "description": "A little room to follow your curiosity, from a local lunch to a weekend away."
       },
       {
         "id": "higher",
@@ -77,18 +79,21 @@
         "currency": "USD",
         "billingPeriod": "month",
         "features": [
-          "Dish images and descriptions",
-          "Typical ingredients and available nutrition notes",
-          "Revisit and save opened results in Library",
-          "All profile characters and app icons"
-        ]
+          "See dish photos and understand what’s on the menu",
+          "Explore typical ingredients, origins and available nutrition notes",
+          "Save favourites and revisit opened dishes in your Library",
+          "Make it yours with all profile characters and app icons"
+        ],
+        "audience": "For more stops along the way.",
+        "description": "More room for unfamiliar menus, longer trips and the dishes that catch your eye."
       }
     ],
     "premiumCharacterPlanMapping": [
       "entry",
       "higher"
     ],
-    "releaseNote": "Approved US launch prices. Local App Store pricing may vary. Both plans have the same features; allowances renew each billing period and do not roll over."
+    "releaseNote": "Approved US launch prices. Local App Store pricing may vary. Both plans have the same features; allowances renew each billing period and do not roll over.",
+    "sharedTitle": "Both plans include the full experience."
   },
   "faq": [
     {

@@ -43,12 +43,16 @@ const plans = content.plans.items.map((plan, index) => {
   }
   return `<article class="plan-card${index === 1 ? " plan-more" : ""}">
     <h3>${escape(plan.publicName)}</h3>
-    <p>US$${escape(plan.price.toFixed(2))} / month</p>
-    <p>${escape(plan.monthlyDishAllowance)} dish results per billing period.</p>
-    <ul>${plan.features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul>
+    <p class="plan-audience">${escape(plan.audience)}</p>
+    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong><span> / month</span></p>
+    <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes to discover per month</p>
+    <p class="plan-fit">${escape(plan.description)}</p>
+    <p class="plan-difference">${index === 1 ? `${escape(plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance)}× the dishes of Standard. Same full experience.` : "The full experience, at a lighter price."}</p>
   </article>`;
 }).join("\n");
-const home = template.replace("{{FAQ}}", faq).replace("{{PLANS}}", plans);
+const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
+
+const home = template.replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{SHARED_FEATURES}}", sharedFeatures);
 if (home.includes("{{")) throw new Error("Unresolved template token");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
