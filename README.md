@@ -65,6 +65,8 @@ For app, account, subscription or privacy questions, contact [support@visualplat
 
 Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: support@visualplate.app.
 
+On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (21 October, 22 October, Google sign-in and email-authentication revisions) redirect to the corresponding current policy pages, which display the domain support address. `vercel.json` limits these redirects to the custom domain: the original `visual-plate.vercel.app/legal/...` URLs used in consent records continue to serve their pinned document bytes.
+
 ### Website screen capture — 22 October 2026
 
 The Scan image was captured from the installed iPhone 18 Pro simulator app, build 2392, using the current MVP shell. It includes the native floating Scan / Library / Profile tab bar. `scan-current.webp` is a lossless 1206 × 2622 export; `scan.png` is the matching source capture. The website scan overlay is aligned to this capture.
