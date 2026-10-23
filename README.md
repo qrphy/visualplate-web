@@ -57,11 +57,13 @@ Brand assets come from Visual Plate’s app resources. Bundling these assets doe
 
 ## Support
 
-For app, account, subscription or privacy questions, contact [visualplate800@gmail.com](mailto:visualplate800@gmail.com). Please do not send passwords, payment details or sensitive photos.
+General enquiries: [hello@visualplate.app](mailto:hello@visualplate.app).
+
+For app, account, subscription or privacy questions, contact [support@visualplate.app](mailto:support@visualplate.app). Please do not send passwords, payment details or sensitive photos.
 
 ### Legal documents
 
-Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: visualplate800@gmail.com.
+Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: support@visualplate.app.
 
 ### Website screen capture — 22 October 2026
 

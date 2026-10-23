@@ -83,14 +83,15 @@ for (const [slug, title] of Object.entries(legalTitles)) {
 routes.push(["terms-privacy", "Terms of Use and Privacy Policy", `<h2>Terms of Use</h2>${legalBodies.terms}<hr><h2>Privacy Policy</h2>${legalBodies.privacy}`]);
 for (const [slug, title, body] of [...routes].filter(([slug]) => slug !== "support")) routes.push([`legal/${["privacy", "terms-privacy"].includes(slug) ? privacyVersion : legalVersion}/${slug}`, title, body]);
 for (const [slug, title, body] of routes) {
+  // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
   const page = home
     .replace(
       /<title>.*?<\/title>/,
-      `<title>${escape(title)} — Visual Plate</title>`,
+      `<title>${escape(title)} | Visual Plate</title>`,
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${body}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${body.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;
@@ -103,7 +104,7 @@ for (const [slug, title, body] of routes) {
 }
 await writeFile(
   new URL("404.html", out),
-  '<!doctype html><html lang="en"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Visual Plate</title><h1>Page not found</h1><a href="/">Back to Visual Plate</a></html>',
+  '<!doctype html><html lang="en"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Visual Plate</title><h1>Page not found</h1><a href="/">Back to Visual Plate</a></html>',
 );
 await writeFile(new URL("robots.txt", out), "User-agent: *\nDisallow: /\n");
 console.log(`Responsive design preview built: ${fileURLToPath(out)}`);

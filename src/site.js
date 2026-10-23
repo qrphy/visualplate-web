@@ -73,24 +73,58 @@ window.matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
 // Cards and pagination share one selection across desktop and mobile.
 const featureTour = document.querySelector(".feature-tour");
 if (featureTour) {
-  const screen = featureTour.querySelector("#tour-screen");
+  const screens = featureTour.querySelector(".tour-screens");
   const caption = featureTour.querySelector("#tour-caption");
   const features = [...featureTour.querySelectorAll(".tour-feature")];
   const dots = [...featureTour.querySelectorAll(".tour-dot")];
   const pagination = featureTour.querySelector(".tour-pagination");
-  if (screen && caption && features.length && dots.length === features.length) {
-    const selectFeature = (index) => {
+  if (screens && caption && features.length && dots.length === features.length) {
+    const mobileTour = window.matchMedia("(max-width: 900px)");
+    const slides = features.map((feature, index) => {
+      const image = index === 0 ? screens.querySelector("img") : document.createElement("img");
+      image.src = feature.dataset.screen;
+      image.alt = feature.dataset.alt;
+      image.width = 1206;
+      image.height = 2622;
+      image.draggable = false;
+      // Load adjacent screens before a swipe reveals them.
+      image.loading = "eager";
+      if (index > 0) screens.append(image);
+      return image;
+    });
+    let activeIndex = 0;
+    let scrollTimer;
+    const selectFeature = (index, scroll = true) => {
+      activeIndex = index;
       features.forEach((item, itemIndex) => {
         const selected = itemIndex === index;
         item.classList.toggle("is-active", selected);
         item.querySelector(".tour-select").setAttribute("aria-pressed", String(selected));
         dots[itemIndex].setAttribute("aria-pressed", String(selected));
+        slides[itemIndex].setAttribute("aria-hidden", String(!selected));
       });
       const feature = features[index];
-      screen.src = feature.dataset.screen;
-      screen.alt = feature.dataset.alt;
       caption.textContent = feature.querySelector(".tour-select span").textContent;
+      if (scroll) screens.scrollTo({
+        left: index * screens.clientWidth,
+        behavior: mobileTour.matches && !reducedMotion.matches ? "smooth" : "instant",
+      });
     };
+    const syncSelection = () => {
+      if (!screens.clientWidth) return;
+      const index = Math.max(0, Math.min(slides.length - 1,
+        Math.round(screens.scrollLeft / screens.clientWidth)));
+      if (index !== activeIndex) selectFeature(index, false);
+    };
+    screens.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(syncSelection, 120);
+    }, { passive: true });
+    screens.addEventListener("scrollend", syncSelection);
+    // Keep the selected screen aligned after rotation or a desktop/mobile resize.
+    new ResizeObserver(() => screens.scrollTo({
+      left: activeIndex * screens.clientWidth, behavior: "instant",
+    })).observe(screens);
     features.forEach((feature, index) => {
       feature.querySelector(".tour-select").addEventListener("click", () => selectFeature(index));
       dots[index].addEventListener("click", () => selectFeature(index));
@@ -109,5 +143,6 @@ if (featureTour) {
       dots[next].focus();
     });
     featureTour.classList.add("tour-enhanced");
+    selectFeature(0, false);
   }
 }
