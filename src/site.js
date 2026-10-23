@@ -24,11 +24,12 @@ const scheduleScroll = () => {
 };
 const updateFooter = () => {
   if (footer) {
-    // Tall footers retain normal flow so every link remains reachable.
-    footer.classList.toggle(
-      "footer-reveal",
-      !reducedMotion.matches && footer.offsetHeight <= window.innerHeight - 112,
+    // Reveal tall footers below the header, then let the rest scroll into view.
+    footer.style.setProperty(
+      "--footer-reveal-bottom",
+      `${Math.min(0, window.innerHeight - 112 - footer.offsetHeight)}px`,
     );
+    footer.classList.toggle("footer-reveal", !reducedMotion.matches);
   }
   scheduleScroll();
 };
@@ -39,11 +40,16 @@ reducedMotion.addEventListener("change", updateFooter);
 if (footer) {
   if ("ResizeObserver" in window)
     new ResizeObserver(updateFooter).observe(footer);
-  footer.addEventListener("focusin", () => {
+  footer.addEventListener("focusin", (event) => {
     // Keyboard users can reveal links still covered by the foreground page.
-    if (pageShell && pageShell.getBoundingClientRect().bottom > 0) {
+    if (!pageShell) return;
+    const link = event.target.getBoundingClientRect();
+    const shellBottom = pageShell.getBoundingClientRect().bottom;
+    if (link.top < 112 || link.bottom > window.innerHeight || shellBottom > link.top) {
+      const linkBottom = link.bottom - footer.getBoundingClientRect().top;
       window.scrollTo({
-        top: document.documentElement.scrollHeight,
+        top: window.scrollY + shellBottom - 112 +
+          Math.max(0, linkBottom - (window.innerHeight - 112 - 16)),
         behavior: "instant",
       });
     }

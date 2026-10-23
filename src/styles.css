@@ -1442,7 +1442,7 @@ h1 {
 /* The white page slides away to reveal the footer beneath it. */
 .footer.footer-reveal {
   position: sticky;
-  bottom: 0;
+  bottom: var(--footer-reveal-bottom, 0px);
   z-index: 0;
 }
 .page-shell {
