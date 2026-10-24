@@ -9,7 +9,7 @@
 
 Visual Plate is an iPhone app for exploring unfamiliar dishes. Take a menu photo or choose one from your gallery to discover dish images and descriptions, then revisit opened results and save favorites in your Library.
 
-Eligible new accounts receive a **one-time allowance for 5 dish results**. The allowance counts opened dishes, not menu photos; it is not a recurring subscription trial. Standard includes **100 dish results for US$4.99/month**; Plus includes **300 for US$9.99/month**. Both plans include the same features, including all profile characters and app icons. Allowances renew each billing period without rollover. Local App Store prices may vary. Subscriptions and purchase restoration are handled inside the iPhone app.
+Eligible new accounts receive a **one-time allowance for 5 dish results**. The allowance counts opened dishes, not menu photos; it is not a recurring subscription trial. Standard includes **100 dish results for US$4.99/month**; Plus includes **300 for US$9.99/month**. Both plans include the same features, including all profile characters and app icons. Allowances renew each billing period without rollover. Local App Store prices may vary. Subscriptions and purchase restoration are handled inside the iPhone app. A Visual Plate account is required to purchase, restore and use a subscription.
 
 <p align="center">
   <img src="public/screens/scan-current.webp" width="280" alt="Visual Plate Scan screen offering five free dish results">

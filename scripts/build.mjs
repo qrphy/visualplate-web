@@ -77,7 +77,8 @@ const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
 const legalTitles = { terms: "Terms of Use", privacy: "Privacy Policy", analytics: "Analytics Notice", "photo-improvement": "Photo Improvement Notice", "ai-processing": "AI Processing Notice" };
-const routes = [["support", "How can we help?", support]];
+const accountRequirement = "A Visual Plate account is required to purchase, restore and use a subscription.";
+const routes = [["support", "How can we help?", `${support}<p>${accountRequirement} Your Apple Account handles payment; it does not replace your Visual Plate account.</p>`]];
 const legalBodies = {};
 for (const [slug, title] of Object.entries(legalTitles)) {
   const markdown = await readFile(new URL(`src/legal/${slug === "privacy" ? privacyVersion : legalVersion}/${slug}.md`, root), "utf8");
@@ -90,6 +91,10 @@ routes.push(["terms-privacy", "Terms of Use and Privacy Policy", `<h2>Terms of U
 for (const [slug, title, body] of [...routes].filter(([slug]) => slug !== "support")) routes.push([`legal/${["privacy", "terms-privacy"].includes(slug) ? privacyVersion : legalVersion}/${slug}`, title, body]);
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
+  // Explain the existing account requirement on current pages without rewriting accepted consent snapshots.
+  const currentBody = ["terms", "privacy", "terms-privacy"].includes(slug)
+    ? `<h2>Account requirement for subscriptions</h2><p>${accountRequirement} Your subscription and dish allowances are linked to your Visual Plate account. Your Apple Account handles payment; it does not replace your Visual Plate account.</p>${body}`
+    : body;
   const page = home
     .replace(
       /<title>.*?<\/title>/,
@@ -97,7 +102,7 @@ for (const [slug, title, body] of routes) {
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${body.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;
