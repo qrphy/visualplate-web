@@ -92,9 +92,15 @@ for (const [slug, title, body] of [...routes].filter(([slug]) => slug !== "suppo
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
   // Explain the existing account requirement on current pages without rewriting accepted consent snapshots.
+  // Current optional-notice pages show the same content as the active consent snapshot.
+  const optionalSnapshot = ["ai-processing", "photo-improvement"].includes(slug)
+    ? await readFile(new URL(`public/legal/2026-10-24-domain/${slug}/index.html`, root), "utf8")
+    : null;
+  const currentOptionalBody = optionalSnapshot?.match(/<main><h1>[^<]*<\/h1>([\s\S]*)<\/main>/)?.[1];
+  if (optionalSnapshot && !currentOptionalBody) throw new Error(`Invalid optional notice snapshot: ${slug}`);
   const currentBody = ["terms", "privacy", "terms-privacy"].includes(slug)
     ? `<h2>Account requirement for subscriptions</h2><p>${accountRequirement} Your subscription and dish allowances are linked to your Visual Plate account. Your Apple Account handles payment; it does not replace your Visual Plate account.</p>${body}`
-    : body;
+    : currentOptionalBody ?? body;
   const page = home
     .replace(
       /<title>.*?<\/title>/,
