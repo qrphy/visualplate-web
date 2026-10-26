@@ -70,6 +70,10 @@ await cp(new URL("src/review/", root), new URL("review/", out), {
 });
 await cp(new URL("src/styles.css", root), new URL("styles.css", out));
 await cp(new URL("src/site.js", root), new URL("site.js", out));
+await cp(new URL("src/web-analytics.js", root), new URL("web-analytics.js", out));
+await mkdir(new URL("vendor/", out), { recursive: true });
+await cp(new URL("node_modules/@vercel/analytics/dist/index.mjs", root), new URL("vendor/vercel-analytics.mjs", out));
+await writeFile(new URL("web-analytics-config.mjs", out), `export default ${JSON.stringify(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG || null)};\n`);
 await writeFile(new URL("index.html", out), home);
 const support = `<p>${escape(content.support.body)}</p><p><a href="mailto:${escape(content.support.email)}">${escape(content.support.email)}</a></p><ul>${content.support.topics.map((topic) => `<li>${escape(topic)}</li>`).join("")}</ul><p>You can manage an Apple subscription in your Apple account settings. Include a description of the issue when asking about purchase restoration.</p>`;
 const legalVersion = "2026-10-21";
@@ -98,6 +102,7 @@ for (const [slug, title, body] of routes) {
     : null;
   const currentOptionalBody = optionalSnapshot?.match(/<main><h1>[^<]*<\/h1>([\s\S]*)<\/main>/)?.[1];
   if (optionalSnapshot && !currentOptionalBody) throw new Error(`Invalid optional notice snapshot: ${slug}`);
+  const websiteAnalyticsNotice = `<h2>Website analytics</h2><p>Our website uses Vercel Web Analytics to measure visits and page views in aggregate, including referral sources, approximate location, and browser and device information. It does not use analytics cookies or advertising identifiers, and we do not send account details, menu photos or menu text. We remove query strings and fragments from page URLs before sending page views. This website measurement is separate from optional analytics in the iPhone app. Vercel processes network information to provide this service. See <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics privacy information</a>.</p>`;
   const currentBody = ["terms", "privacy", "terms-privacy"].includes(slug)
     ? `<h2>Account requirement for subscriptions</h2><p>${accountRequirement} Your subscription and dish allowances are linked to your Visual Plate account. Your Apple Account handles payment; it does not replace your Visual Plate account.</p>${body}`
     : currentOptionalBody ?? body;
@@ -108,7 +113,7 @@ for (const [slug, title, body] of routes) {
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${["privacy", "analytics", "terms-privacy"].includes(slug) ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;

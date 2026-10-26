@@ -9,9 +9,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "python3 -m http.server 4321 --bind 127.0.0.1 --directory dist",
-    "check": "node --check scripts/build.mjs && node --check src/site.js"
+    "check": "node --check scripts/build.mjs && node --check src/site.js && node --check src/web-analytics.js && node scripts/check-web-analytics.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "marked": "17.0.1"
   }
 }

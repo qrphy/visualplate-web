@@ -17,7 +17,7 @@ Eligible new accounts receive a **one-time allowance for 5 dish results**. The a
 
 ## What this repository contains
 
-The public source for Visual Plate’s responsive marketing website, support page and notice-page placeholders. The iPhone app and backend are maintained separately. This static website does not perform menu recognition, handle accounts or payments, or send analytics events.
+The public source for Visual Plate’s responsive marketing website and support and legal pages. The iPhone app and backend are maintained separately. This static website does not perform menu recognition or handle accounts or payments. Vercel Web Analytics measures aggregate page views on production domains; preview and local hosts are excluded. Page URL query strings and fragments are stripped, unknown paths are dropped, and no custom events or account identifiers are sent. Current privacy and analytics pages disclose this website measurement; pinned app consent snapshots remain unchanged.
 
 - Menu scanning and dish discovery overview
 - One-time free allowance and subscription FAQ
@@ -28,7 +28,7 @@ Dish information and images are for discovery. Confirm ingredients, allergens an
 
 ## Local development
 
-Requires Node.js 22+ and Python 3. No npm dependencies or remote font requests.
+Requires Node.js 22+ and Python 3. Run `npm ci` to install the pinned dependencies. Fonts and the analytics SDK module are served locally; Vercel supplies the measurement endpoint and optional build-time configuration.
 
 ```sh
 npm run check
