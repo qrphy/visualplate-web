@@ -754,6 +754,23 @@ h1 {
   line-height: 1.7;
   margin-top: 20px;
 }
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #b4b4b7;
+  font-size: 13px;
+}
+.footer-social:hover,
+.footer-social:focus-visible {
+  color: #fff;
+}
+.footer-social:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
 .footer-group {
   display: flex;
   flex-direction: column;
