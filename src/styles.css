@@ -754,12 +754,17 @@ h1 {
   line-height: 1.7;
   margin-top: 20px;
 }
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 8px;
+}
 .footer-social {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-top: 8px;
   color: #b4b4b7;
   font-size: 13px;
 }
