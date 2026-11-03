@@ -192,7 +192,7 @@
     "photoNote": "Use your own dish photo from the camera or gallery. Adjust the crop, then share with the iPhone share sheet.",
     "cropCaption": "Adjust your photo before sharing.",
     "galleryLabel": "Explore four story templates",
-    "previewNote": "Select a template to open the full-size example. Photos shown are examples.",
+    "previewNote": "Choose a template, then open its full-size example. Photos shown are examples.",
     "templates": [
       {
         "id": "terracotta",
