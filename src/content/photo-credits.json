@@ -1,0 +1,42 @@
+[
+  {
+    "dish": "Tacos al pastor",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Tacos_al_Pastor.jpg",
+    "creator": "William Neuheisel",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "usage": "Terracotta, Cozy, Instant and Diary examples; photo editor; iPhone detail, results and Library screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
+    "checkedOn": "2026-11-03"
+  },
+  {
+    "dish": "Enchiladas verdes",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_green_sauce_enchiladas_with_red_rice.jpg",
+    "creator": "Greenapps23",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "Diary example; iPhone results and Library screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
+    "checkedOn": "2026-11-03"
+  },
+  {
+    "dish": "Chilaquiles",
+    "source": "https://commons.wikimedia.org/wiki/File:FOOD_Chilaquiles_1.jpg",
+    "creator": "Grueslayer",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "Diary example; iPhone results and Library screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
+    "checkedOn": "2026-11-03"
+  },
+  {
+    "dish": "Okonomiyaki",
+    "source": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_005.jpg",
+    "creator": "Ryosuke Hosoi",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "usage": "Expanded Duo dish-detail screenshot.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
+    "checkedOn": "2026-11-03"
+  }
+]

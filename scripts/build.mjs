@@ -68,7 +68,7 @@ const storySection = `<section class="story-section section wrap" id="share-your
   </div>
   <div class="story-examples">
     <ul class="story-cards" aria-label="${escape(stories.galleryLabel)}">${stories.templates.map(({ id, label, alt }) => `<li class="story-card" data-story="${escape(id)}"><a href="/screens/story/${escape(id)}-720.webp" aria-label="Open full-size ${escape(label)} story example"><img src="/screens/story/${escape(id)}-360.webp" srcset="/screens/story/${escape(id)}-360.webp 360w, /screens/story/${escape(id)}-720.webp 720w" sizes="(max-width: 600px) 75vw, 240px" width="360" height="640" alt="${escape(alt)}" loading="lazy"><span>${escape(label)}</span></a></li>`).join("")}</ul>
-    <p class="story-preview-note">${escape(stories.previewNote)}</p>
+    <p class="story-preview-note">${escape(stories.previewNote)} <a href="/credits/">Photo credits</a>.</p>
   </div>
 </section>`;
 
@@ -113,6 +113,11 @@ for (const [slug, title] of Object.entries(legalTitles)) {
 }
 routes.push(["terms-privacy", "Terms of Use and Privacy Policy", `<h2>Terms of Use</h2>${legalBodies.terms}<hr><h2>Privacy Policy</h2>${legalBodies.privacy}`]);
 for (const [slug, title, body] of [...routes].filter(([slug]) => slug !== "support")) routes.push([`legal/${["privacy", "terms-privacy"].includes(slug) ? privacyVersion : legalVersion}/${slug}`, title, body]);
+const photoCredits = JSON.parse(await readFile(new URL("src/content/photo-credits.json", root), "utf8"));
+const creditBody = `<p>These photos illustrate Visual Plate’s app screens and story templates. They are sample photos, not user submissions. App screens were captured in the simulator; they do not demonstrate a physical camera capture.</p>
+  ${photoCredits.map(photo => `<section><h2>${escape(photo.dish)}</h2><p>Photo: ${escape(photo.creator === "Grueslayer" ? "Grueslayer @Wikipedia" : photo.creator)}. <a href="${escape(photo.source)}">Original photograph and source</a> · <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>.</p><p>${escape(photo.usage)}</p><p>Changes by Visual Plate: ${escape(photo.changes)}</p>${photo.license === "CC BY-SA 4.0" ? `<p>The adapted photograph is available under <a href="${escape(photo.license_url)}">CC BY-SA 4.0</a>, with no additional restrictions on that licensed material.</p>` : ""}</section>`).join("\n")}
+  <h2>App and device presentation</h2><p>Visual Plate interface, story graphics and branding are presented separately from the licensed photographs. Photo licenses apply to the photographs and their adaptations; they do not imply the photographers endorse Visual Plate. Device artwork is from Apple Design Resources; Apple does not sponsor or endorse this presentation. The standard iPhone outline is a simplified website illustration.</p>`;
+routes.push(["credits", "Photo credits", creditBody]);
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
   // Explain the existing account requirement on current pages without rewriting accepted consent snapshots.
