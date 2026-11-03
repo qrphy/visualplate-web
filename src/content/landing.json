@@ -180,5 +180,40 @@
     "dishes": 5,
     "recurring": false,
     "requiresAccount": true
+  },
+  "stories": {
+    "title": "Your discoveries, your stories.",
+    "body": "Capture your dish or choose a photo. Make it yours with four story templates.",
+    "steps": [
+      "Choose your photo",
+      "Make it yours",
+      "Share your story"
+    ],
+    "photoNote": "Use your own dish photo from the camera or gallery. Adjust the crop, then share with the iPhone share sheet.",
+    "cropCaption": "Adjust your photo before sharing.",
+    "galleryLabel": "Explore four story templates",
+    "previewNote": "Select a template to open the full-size example. Photos shown are examples.",
+    "templates": [
+      {
+        "id": "terracotta",
+        "label": "Terracotta",
+        "alt": "Tacos al pastor photo with cream brackets on a terracotta background"
+      },
+      {
+        "id": "cozy",
+        "label": "Cozy",
+        "alt": "Tacos al pastor photo surrounded by hand-drawn cutlery on a light background"
+      },
+      {
+        "id": "instant",
+        "label": "Instant",
+        "alt": "Tacos al pastor photo in a white instant-print frame with a handwritten title"
+      },
+      {
+        "id": "diary",
+        "label": "Diary",
+        "alt": "Three framed photos labeled Tacos al pastor, Enchiladas verdes and Chilaquiles"
+      }
+    ]
   }
 }

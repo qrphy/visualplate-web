@@ -1805,3 +1805,34 @@ h1 {
  .tour-enhanced .tour-feature p {text-align:center;font-size:16px;margin:14px auto 0;max-width:450px;}
  .tour-enhanced .tour-features {min-height:130px;}
 }
+
+/* Story examples remain fully readable without JavaScript. */
+.story-section {display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;}
+.story-copy,.story-examples {min-width:0;}
+.story-intro {margin-top:24px;font-size:20px;max-width:440px;}
+.story-steps {list-style:none;counter-reset:story-step;padding:0;margin:32px 0;display:grid;gap:12px;}
+.story-steps li {counter-increment:story-step;display:flex;gap:12px;align-items:center;font-weight:750;}
+.story-steps li::before {content:counter(story-step);display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--blush);color:var(--accent);font-weight:850;}
+.story-crop {display:flex;align-items:center;gap:20px;margin:0;max-width:440px;}
+.story-crop img {width:86px;flex-shrink:0;border-radius:14px;border:1px solid var(--border);}
+.story-crop figcaption {font-size:15px;}
+.story-crop figcaption p {margin-top:8px;}
+.story-cards {list-style:none;padding:16px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.story-card {min-width:0;}
+.story-card:nth-child(odd) {transform:rotate(-3deg);}
+.story-card:nth-child(even) {transform:rotate(3deg);}
+.story-card a {display:block;border-radius:12px;}
+.story-card img {width:100%;border-radius:8px;box-shadow:0 8px 24px #39251c18;}
+.story-card span {display:block;text-align:center;font-weight:800;margin-top:10px;}
+.story-preview-note {text-align:center;font-size:14px;margin-top:24px;}
+@media(max-width:1000px) {
+ .story-section {grid-template-columns:1fr;gap:32px;}
+ .story-intro,.story-crop {max-width:540px;}
+ .story-cards {max-width:560px;margin-inline:auto;}
+}
+@media(max-width:600px) {
+ .story-cards {grid-template-columns:1fr;max-width:300px;gap:32px;}
+ .story-card:nth-child(n) {transform:none;}
+ .story-intro {font-size:18px;}
+ .story-crop {gap:16px;}
+}

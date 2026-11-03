@@ -52,7 +52,27 @@ const plans = content.plans.items.map((plan, index) => {
 }).join("\n");
 const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
 
-const home = template.replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{SHARED_FEATURES}}", sharedFeatures);
+const stories = content.stories;
+if (stories.templates.map(({ id }) => id).join(",") !== "terracotta,cozy,instant,diary") {
+  throw new Error("Expected the four approved story templates");
+}
+const storySection = `<section class="story-section section wrap" id="share-your-discoveries" aria-labelledby="story-title">
+  <div class="story-copy">
+    <h2 id="story-title">${escape(stories.title)}</h2>
+    <p class="story-intro">${escape(stories.body)}</p>
+    <ol class="story-steps">${stories.steps.map(step => `<li>${escape(step)}</li>`).join("")}</ol>
+    <figure class="story-crop">
+      <img src="/screens/story/crop.webp" width="420" height="913" alt="Visual Plate photo editor showing a dish photo with crop and zoom controls" loading="lazy">
+      <figcaption><strong>${escape(stories.cropCaption)}</strong><p>${escape(stories.photoNote)}</p></figcaption>
+    </figure>
+  </div>
+  <div class="story-examples">
+    <ul class="story-cards" aria-label="${escape(stories.galleryLabel)}">${stories.templates.map(({ id, label, alt }) => `<li class="story-card" data-story="${escape(id)}"><a href="/screens/story/${escape(id)}-720.webp" aria-label="Open full-size ${escape(label)} story example"><img src="/screens/story/${escape(id)}-360.webp" srcset="/screens/story/${escape(id)}-360.webp 360w, /screens/story/${escape(id)}-720.webp 720w" sizes="(max-width: 600px) 75vw, 240px" width="360" height="640" alt="${escape(alt)}" loading="lazy"><span>${escape(label)}</span></a></li>`).join("")}</ul>
+    <p class="story-preview-note">${escape(stories.previewNote)}</p>
+  </div>
+</section>`;
+
+const home = template.replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{SHARED_FEATURES}}", sharedFeatures);
 if (home.includes("{{")) throw new Error("Unresolved template token");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
