@@ -24,7 +24,7 @@
     "title": "See what’s on the menu.",
     "body": "Scan a menu to see dish images and descriptions before you order.",
     "cta": "Get Visual Plate",
-    "prelaunch": "Coming to the App Store",
+    "availability": "Available on the App Store",
     "note": "Create an account to explore your first 5 dishes free."
   },
   "howItWorks": [
@@ -167,10 +167,9 @@
     ],
     "accountDeletionInstructions": null
   },
-  "appStoreUrl": null,
+  "appStoreUrl": "https://apps.apple.com/app/id6825001762",
   "productionOrigin": null,
   "releaseGates": [
-    "Confirm App Store URL and availability",
     "Configure and verify approved prices in App Store Connect and test purchase/restore",
     "Verify real screenshots and feature availability",
     "Approve visual design",

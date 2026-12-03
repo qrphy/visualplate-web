@@ -72,7 +72,9 @@ const storySection = `<section class="story-section section wrap" id="share-your
   </div>
 </section>`;
 
-const home = template.replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{SHARED_FEATURES}}", sharedFeatures);
+const appStoreUrl = new URL(content.appStoreUrl);
+if (appStoreUrl.protocol !== "https:" || appStoreUrl.hostname !== "apps.apple.com" || !appStoreUrl.pathname.endsWith("/id6825001762")) throw new Error("Invalid Visual Plate App Store URL");
+const home = template.replaceAll("{{APP_STORE_URL}}", escape(appStoreUrl.href)).replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{SHARED_FEATURES}}", sharedFeatures);
 if (home.includes("{{")) throw new Error("Unresolved template token");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
