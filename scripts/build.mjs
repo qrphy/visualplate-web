@@ -97,7 +97,10 @@ await mkdir(new URL("vendor/", out), { recursive: true });
 await cp(new URL("node_modules/@vercel/analytics/dist/index.mjs", root), new URL("vendor/vercel-analytics.mjs", out));
 await writeFile(new URL("web-analytics-config.mjs", out), `export default ${JSON.stringify(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG || null)};\n`);
 await writeFile(new URL("index.html", out), home);
-const support = `<p>${escape(content.support.body)}</p><p><a href="mailto:${escape(content.support.email)}">${escape(content.support.email)}</a></p><ul>${content.support.topics.map((topic) => `<li>${escape(topic)}</li>`).join("")}</ul><p>You can manage an Apple subscription in your Apple account settings. Include a description of the issue when asking about purchase restoration.</p>`;
+const supportSections = content.support.sections.map(({ id, title, paragraphs = [], steps = [], links = [] }) =>
+  `<section aria-labelledby="${escape(id)}"><h2 id="${escape(id)}">${escape(title)}</h2>${steps.length ? `<ol>${steps.map(step => `<li>${escape(step)}</li>`).join("")}</ol>` : ""}${paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join("")}${links.length ? `<ul>${links.map(({ label, href }) => `<li><a href="${escape(href)}">${escape(label)}</a></li>`).join("")}</ul>` : ""}</section>`
+).join("\n");
+const support = `<p>${escape(content.support.body)}</p><p><a href="mailto:${escape(content.support.email)}">${escape(content.support.email)}</a></p><ul>${content.support.topics.map((topic) => `<li>${escape(topic)}</li>`).join("")}</ul>${supportSections}`;
 const legalVersion = "2026-10-21";
 const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));

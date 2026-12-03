@@ -165,7 +165,111 @@
       "Subscriptions and restoring purchases",
       "Privacy and data requests"
     ],
-    "accountDeletionInstructions": null
+    "sections": [
+      {
+        "id": "account-access",
+        "title": "Sign in to the right account",
+        "paragraphs": [
+          "Use the same sign-in method and Visual Plate account that you used before. Apple and Google sign-in can create separate accounts, especially if you use Apple Hide My Email. Signing in with a different provider does not automatically transfer your purchases, dish allowance or Library.",
+          "If you cannot access your account, email support. Never send your password, sign-in codes or Apple or Google credentials."
+        ]
+      },
+      {
+        "id": "restore-purchases",
+        "title": "Restore purchases",
+        "steps": [
+          "Sign in to the Visual Plate account you used for the subscription.",
+          "Check that your iPhone uses the Apple Account that made the purchase for App Store purchases.",
+          "Open Profile → Restore purchases."
+        ],
+        "paragraphs": [
+          "If restoration fails or a purchase is linked to another Visual Plate account, contact support before purchasing again. Include the error message with personal information removed."
+        ]
+      },
+      {
+        "id": "cancel-subscription",
+        "title": "Manage or cancel a subscription",
+        "steps": [
+          "Open Profile → Manage subscription, or open iPhone Settings → your name → Subscriptions.",
+          "Select Visual Plate and follow Apple’s instructions to change or cancel your subscription."
+        ],
+        "paragraphs": [
+          "Deleting your Visual Plate account or uninstalling the app does not cancel your Apple subscription. Cancellation normally leaves access until the paid period ends, subject to Apple’s transaction status."
+        ],
+        "links": [
+          {
+            "label": "Apple: cancel a subscription",
+            "href": "https://support.apple.com/en-us/118428"
+          }
+        ]
+      },
+      {
+        "id": "refunds",
+        "title": "Request a refund",
+        "paragraphs": [
+          "For an App Store purchase, submit a refund request to Apple. Apple determines eligibility; contacting Visual Plate support does not automatically cancel a subscription or issue a refund."
+        ],
+        "links": [
+          {
+            "label": "Request a refund from Apple",
+            "href": "https://reportaproblem.apple.com/"
+          }
+        ]
+      },
+      {
+        "id": "delete-account",
+        "title": "Delete your account or guest data",
+        "steps": [
+          "If you are signed in, open Profile → Edit profile → Delete account.",
+          "Read the deletion information and follow the confirmation steps. Complete Apple reauthorization if requested.",
+          "If you are using the app as a guest, open Profile → Delete guest data."
+        ],
+        "paragraphs": [
+          "Account deletion removes your account, personal scan history and saved Library records through the deletion process. Limited records may be retained as described in the Privacy Policy. Cancel an Apple subscription separately if you no longer want it to renew.",
+          "If you cannot access the app or complete deletion, email support@visualplate.app with the subject “Account deletion request”. We may ask for the information needed to verify ownership. Do not send passwords or sign-in codes."
+        ],
+        "links": [
+          {
+            "label": "Read the Privacy Policy",
+            "href": "/privacy/"
+          }
+        ]
+      },
+      {
+        "id": "privacy-history",
+        "title": "Change privacy choices or clear scan history",
+        "steps": [
+          "Sign in and open Profile → Privacy settings to review the available AI-sharing, analytics and photo-improvement choices.",
+          "To remove scan history, open Profile → Clear scan history and confirm."
+        ],
+        "paragraphs": [
+          "Clearing history does not cancel a subscription or remove saved Library items kept separately. An optional choice may be unavailable if its current notice is not offered. The privacy notices explain withdrawal and deletion timing."
+        ],
+        "links": [
+          {
+            "label": "AI processing notice",
+            "href": "/ai-processing/"
+          },
+          {
+            "label": "Analytics notice",
+            "href": "/analytics/"
+          },
+          {
+            "label": "Photo improvement notice",
+            "href": "/photo-improvement/"
+          }
+        ]
+      },
+      {
+        "id": "report-problem",
+        "title": "Report a problem",
+        "paragraphs": [
+          "Email support@visualplate.app with your app version, iPhone model, iOS version, what you expected, what happened and the steps that led to the problem. Include the error message if available.",
+          "If you attach a screenshot, hide your email address, receipt details, faces and other personal information. Do not send passwords, sign-in codes, payment-card details or sensitive menu photos.",
+          "For an incorrect dish result, describe the menu item and what seems wrong. Confirm allergens and dietary suitability directly with the restaurant; Visual Plate cannot guarantee that a dish is safe to eat."
+        ]
+      }
+    ]
   },
   "appStoreUrl": "https://apps.apple.com/app/id6825001762",
   "productionOrigin": null,
