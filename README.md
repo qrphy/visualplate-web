@@ -57,9 +57,7 @@ Brand assets come from Visual Plate’s app resources. Bundling these assets doe
 
 ## Support
 
-General enquiries: [hello@visualplate.app](mailto:hello@visualplate.app).
-
-For app, account, subscription or privacy questions, contact [support@visualplate.app](mailto:support@visualplate.app). Please do not send passwords, payment details or sensitive photos.
+General enquiries and app support: [hello@visualplate.app](mailto:hello@visualplate.app). Please do not send passwords, payment details or sensitive photos.
 
 ### Legal documents
 
