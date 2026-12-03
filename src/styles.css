@@ -1848,3 +1848,19 @@ h1 {
 
 .tour-every-screen figure {position:relative;padding:0 8% 2% 0;}
 .tour-every-screen .duo-phone {position:absolute;right:0;bottom:0;width:20%;border:3px solid #292929;border-radius:18px;box-shadow:0 8px 20px #0002;}
+
+/* Keep legal retention tables readable on narrow screens. */
+.legal-main table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.legal-main th,
+.legal-main td {
+  min-width: 10rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line, #ddd);
+  text-align: left;
+  vertical-align: top;
+}

@@ -105,6 +105,9 @@ const legalVersion = "2026-10-21";
 const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
+const currentLegalVersion = "2026-12-03";
+const currentLegalSlugs = ["terms", "privacy", "photo-improvement", "terms-privacy"];
+const currentLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${currentLegalVersion}/sha256.json`, root), "utf8"));
 const legalTitles = { terms: "Terms of Use", privacy: "Privacy Policy", analytics: "Analytics Notice", "photo-improvement": "Photo Improvement Notice", "ai-processing": "AI Processing Notice" };
 const accountRequirement = "A Visual Plate account is required to purchase, restore and use a subscription.";
 const routes = [["support", "How can we help?", `${support}<p>${accountRequirement} Your Apple Account handles payment; it does not replace your Visual Plate account.</p>`]];
@@ -114,10 +117,23 @@ for (const [slug, title] of Object.entries(legalTitles)) {
   if (!markdown.includes(slug === "privacy" ? "Effective: 23 October 2026" : "Effective: 21 October 2026") || /release-candidate|\[BEFORE PUBLICATION\]/.test(markdown)) throw new Error(`Unreleased legal document: ${slug}`);
   const body = marked.parse(markdown.replace(/^# .*\n/, ""));
   legalBodies[slug] = body;
-  routes.push([slug, title, body]);
+  if (!currentLegalSlugs.includes(slug)) routes.push([slug, title, body]);
 }
-routes.push(["terms-privacy", "Terms of Use and Privacy Policy", `<h2>Terms of Use</h2>${legalBodies.terms}<hr><h2>Privacy Policy</h2>${legalBodies.privacy}`]);
-for (const [slug, title, body] of [...routes].filter(([slug]) => slug !== "support")) routes.push([`legal/${["privacy", "terms-privacy"].includes(slug) ? privacyVersion : legalVersion}/${slug}`, title, body]);
+const combinedLegalBody = (bodies) => `<h2>Terms of Use</h2>${bodies.terms}<hr><h2>Privacy Policy</h2>${bodies.privacy}`;
+for (const [slug, body] of Object.entries({ ...legalBodies, "terms-privacy": combinedLegalBody(legalBodies) })) {
+  routes.push([`legal/${["privacy", "terms-privacy"].includes(slug) ? privacyVersion : legalVersion}/${slug}`, legalTitles[slug] ?? "Terms of Use and Privacy Policy", body]);
+}
+const currentLegalBodies = {};
+for (const slug of currentLegalSlugs.filter(slug => slug !== "terms-privacy")) {
+  const markdown = await readFile(new URL(`src/legal/${currentLegalVersion}/${slug}.md`, root), "utf8");
+  if (!markdown.includes(`Version: ${currentLegalVersion}. Effective upon publication;`) || /release-candidate|\[BEFORE PUBLICATION\]|DRAFT|<!--/.test(markdown)) throw new Error(`Unreleased current legal document: ${slug}`);
+  currentLegalBodies[slug] = marked.parse(markdown.replace(/^# .*\n/, ""));
+}
+currentLegalBodies["terms-privacy"] = combinedLegalBody(currentLegalBodies);
+for (const [slug, body] of Object.entries(currentLegalBodies)) {
+  const title = legalTitles[slug] ?? "Terms of Use and Privacy Policy";
+  routes.push([slug, title, body], [`legal/${currentLegalVersion}/${slug}`, title, body]);
+}
 const photoCredits = JSON.parse(await readFile(new URL("src/content/photo-credits.json", root), "utf8"));
 const creditBody = `<p>These photos illustrate Visual Plate’s app screens and story templates. They are sample photos, not user submissions. App screens were captured in the simulator; they do not demonstrate a physical camera capture.</p>
   ${photoCredits.map(photo => `<section><h2>${escape(photo.dish)}</h2><p>Photo: ${escape(photo.creator === "Grueslayer" ? "Grueslayer @Wikipedia" : photo.creator)}. <a href="${escape(photo.source)}">Original photograph and source</a> · <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>.</p><p>${escape(photo.usage)}</p><p>Changes by Visual Plate: ${escape(photo.changes)}</p>${photo.license === "CC BY-SA 4.0" ? `<p>The adapted photograph is available under <a href="${escape(photo.license_url)}">CC BY-SA 4.0</a>, with no additional restrictions on that licensed material.</p>` : ""}</section>`).join("\n")}
@@ -125,17 +141,14 @@ const creditBody = `<p>These photos illustrate Visual Plate’s app screens and 
 routes.push(["credits", "Photo credits", creditBody]);
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
-  // Explain the existing account requirement on current pages without rewriting accepted consent snapshots.
-  // Current optional-notice pages show the same content as the active consent snapshot.
-  const optionalSnapshot = ["ai-processing", "photo-improvement"].includes(slug)
+  // AI processing retains the active consent snapshot; the new Photo explanation does not replace app consent.
+  const optionalSnapshot = slug === "ai-processing"
     ? await readFile(new URL(`public/legal/2026-10-24-domain/${slug}/index.html`, root), "utf8")
     : null;
   const currentOptionalBody = optionalSnapshot?.match(/<main><h1>[^<]*<\/h1>([\s\S]*)<\/main>/)?.[1];
   if (optionalSnapshot && !currentOptionalBody) throw new Error(`Invalid optional notice snapshot: ${slug}`);
   const websiteAnalyticsNotice = `<h2>Website analytics</h2><p>Our website uses Vercel Web Analytics to measure visits and page views in aggregate, including referral sources, approximate location, and browser and device information. It does not use analytics cookies or advertising identifiers, and we do not send account details, menu photos or menu text. We remove query strings and fragments from page URLs before sending page views. This website measurement is separate from optional analytics in the iPhone app. Vercel processes network information to provide this service. See <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics privacy information</a>.</p>`;
-  const currentBody = ["terms", "privacy", "terms-privacy"].includes(slug)
-    ? `<h2>Account requirement for subscriptions</h2><p>${accountRequirement} Your subscription and dish allowances are linked to your Visual Plate account. Your Apple Account handles payment; it does not replace your Visual Plate account.</p>${body}`
-    : currentOptionalBody ?? body;
+  const currentBody = currentOptionalBody ?? body;
   const page = home
     .replace(
       /<title>.*?<\/title>/,
@@ -143,11 +156,11 @@ for (const [slug, title, body] of routes) {
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${["privacy", "analytics", "terms-privacy"].includes(slug) ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;
-  if (slug.startsWith("legal/") && createHash("sha256").update(immutablePage).digest("hex") !== (slug.startsWith(`legal/${privacyVersion}/`) ? privacyHashes : pinnedLegalHashes)[slug.split("/").at(-1)]) throw new Error(`Immutable consent content changed: ${slug}; publish a new version instead`);
+  if (slug.startsWith("legal/") && createHash("sha256").update(immutablePage).digest("hex") !== (slug.startsWith(`legal/${currentLegalVersion}/`) ? currentLegalHashes : slug.startsWith(`legal/${privacyVersion}/`) ? privacyHashes : pinnedLegalHashes)[slug.split("/").at(-1)]) throw new Error(`Immutable consent content changed: ${slug}; publish a new version instead`);
   await mkdir(new URL(`${slug}/`, out), { recursive: true });
   await writeFile(
     new URL(`${slug}/index.html`, out),
