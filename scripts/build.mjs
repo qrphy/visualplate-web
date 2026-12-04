@@ -80,10 +80,12 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL("public/", root), out, { recursive: true });
 // Contact-only revision: preserve the exact document shown during consent.
-const domainNoticeHashes = JSON.parse(await readFile(new URL("src/legal/2026-10-24-domain/sha256.json", root), "utf8"));
-for (const [slug, expectedHash] of Object.entries(domainNoticeHashes)) {
-  const bytes = await readFile(new URL(`public/legal/2026-10-24-domain/${slug}/index.html`, root));
-  if (createHash("sha256").update(bytes).digest("hex") !== expectedHash) throw new Error(`Immutable domain notice changed: ${slug}`);
+for (const version of ["2026-10-24-domain", "2026-12-04-analytics"]) {
+  const hashes = JSON.parse(await readFile(new URL(`src/legal/${version}/sha256.json`, root), "utf8"));
+  for (const [slug, expectedHash] of Object.entries(hashes)) {
+    const bytes = await readFile(new URL(`public/legal/${version}/${slug}/index.html`, root));
+    if (createHash("sha256").update(bytes).digest("hex") !== expectedHash) throw new Error(`Immutable notice changed: ${version}/${slug}`);
+  }
 }
 await cp(new URL("src/review/", root), new URL("review/", out), {
   recursive: true,
