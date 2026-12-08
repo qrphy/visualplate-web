@@ -74,7 +74,55 @@ const storySection = `<section class="story-section section wrap" id="share-your
 
 const appStoreUrl = new URL(content.appStoreUrl);
 if (appStoreUrl.protocol !== "https:" || appStoreUrl.hostname !== "apps.apple.com" || !appStoreUrl.pathname.endsWith("/id6825001762")) throw new Error("Invalid Visual Plate App Store URL");
-const home = template.replaceAll("{{APP_STORE_URL}}", escape(appStoreUrl.href)).replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{PLAN_NOTE}}", escape(content.plans.releaseNote)).replace("{{SHARED_FEATURES}}", sharedFeatures);
+const origin = content.productionOrigin;
+if (origin !== "https://visualplate.app") throw new Error("Canonical URLs must use the production origin");
+const seo = content.seo;
+const ogImage = `${origin}/brand/og-image.png`;
+const appStoreId = appStoreUrl.pathname.match(/id(\d+)$/)[1];
+// Search and share metadata; canonical URLs always point at the production domain, never a preview alias.
+const seoHead = ({ title, description, path, structuredData = null }) => {
+  if (!title || !description || description.length > 170) throw new Error(`Missing or overlong SEO metadata: ${path}`);
+  const url = `${origin}${path}`;
+  const tags = [
+    `<title>${escape(title)}</title>`,
+    `<meta name="description" content="${escape(description)}" />`,
+    `<link rel="canonical" href="${escape(url)}" />`,
+    `<meta name="apple-itunes-app" content="app-id=${appStoreId}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Visual Plate" />`,
+    `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:title" content="${escape(title)}" />`,
+    `<meta property="og:description" content="${escape(description)}" />`,
+    `<meta property="og:url" content="${escape(url)}" />`,
+    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escape(seo.imageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+  ];
+  if (structuredData) tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>`);
+  return tags.join("\n    ");
+};
+// No ratings or reviews: structured data describes only verifiable facts.
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Visual Plate", alternateName: seo.appStoreName, url: `${origin}/` },
+    {
+      "@type": "MobileApplication",
+      name: seo.appStoreName,
+      operatingSystem: "iOS 18.0 or later",
+      applicationCategory: "TravelApplication",
+      description: seo.home.description,
+      url: `${origin}/`,
+      installUrl: appStoreUrl.href,
+      image: `${origin}/brand/app-icon.png`,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+  ],
+};
+const shell = template.replaceAll("{{APP_STORE_URL}}", escape(appStoreUrl.href)).replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{PLAN_NOTE}}", escape(content.plans.releaseNote)).replace("{{SHARED_FEATURES}}", sharedFeatures);
+const home = shell.replace("{{SEO_HEAD}}", seoHead({ ...seo.home, path: "/", structuredData: homeStructuredData }));
 if (home.includes("{{")) throw new Error("Unresolved template token");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -151,10 +199,12 @@ for (const [slug, title, body] of routes) {
   if (optionalSnapshot && !currentOptionalBody) throw new Error(`Invalid optional notice snapshot: ${slug}`);
   const websiteAnalyticsNotice = `<h2>Website analytics</h2><p>Our website uses Vercel Web Analytics to measure visits and page views in aggregate, including referral sources, approximate location, and browser and device information. It does not use analytics cookies or advertising identifiers, and we do not send account details, menu photos or menu text. We remove query strings and fragments from page URLs before sending page views. This website measurement is separate from optional analytics in the iPhone app. Vercel processes network information to provide this service. See <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics privacy information</a>.</p>`;
   const currentBody = currentOptionalBody ?? body;
-  const page = home
+  const pageSeo = slug.startsWith("legal/") ? null : seo.pages[slug];
+  if (!slug.startsWith("legal/") && !pageSeo) throw new Error(`Missing SEO metadata: ${slug}`);
+  const page = slug.startsWith("legal/") ? "" : shell
     .replace(
-      /<title>.*?<\/title>/,
-      `<title>${escape(title)} | Visual Plate</title>`,
+      "{{SEO_HEAD}}",
+      seoHead({ title: `${pageSeo.title ?? title} | Visual Plate`, description: pageSeo.description, path: `/${slug}/` }),
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
@@ -173,5 +223,14 @@ await writeFile(
   new URL("404.html", out),
   '<!doctype html><html lang="en"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Visual Plate</title><h1>Page not found</h1><a href="/">Back to Visual Plate</a></html>',
 );
-await writeFile(new URL("robots.txt", out), "User-agent: *\nAllow: /\n");
+await writeFile(new URL("robots.txt", out), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+// Canonical, indexable pages only: versioned legal snapshots and the combined page stay out.
+const sitemapPaths = ["/", ...["support", "terms", "privacy", "analytics", "photo-improvement", "ai-processing", "credits"].map(slug => `/${slug}/`)];
+for (const path of sitemapPaths) {
+  if (path !== "/" && !routes.some(([slug]) => `/${slug}/` === path)) throw new Error(`Sitemap path has no page: ${path}`);
+}
+await writeFile(
+  new URL("sitemap.xml", out),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(path => `  <url><loc>${origin}${path}</loc></url>`).join("\n")}\n</urlset>\n`,
+);
 console.log(`Responsive design preview built: ${fileURLToPath(out)}`);

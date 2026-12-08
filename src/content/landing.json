@@ -272,7 +272,42 @@
     ]
   },
   "appStoreUrl": "https://apps.apple.com/app/id6825001762",
-  "productionOrigin": null,
+  "productionOrigin": "https://visualplate.app",
+  "seo": {
+    "home": {
+      "title": "Visual Plate: Menu Scanner App – See Dishes Before You Order",
+      "description": "Scan a restaurant menu with your iPhone and see dish images and short descriptions before you order. Save favourites in your Library. Download on the App Store."
+    },
+    "appStoreName": "Visual Plate: Menu Scanner",
+    "imageAlt": "Visual Plate menu scanner for iPhone showing menu results with dish images",
+    "pages": {
+      "support": {
+        "title": "Support",
+        "description": "Get help with Visual Plate: signing in, restoring purchases, managing a subscription, refunds, deleting your account and reporting a problem."
+      },
+      "terms": {
+        "description": "Terms of Use for Visual Plate, the iPhone menu scanner: accounts, dish allowances, subscriptions and service use."
+      },
+      "privacy": {
+        "description": "How Visual Plate handles information when you scan menus, create an account or subscribe, and the privacy choices you have."
+      },
+      "analytics": {
+        "description": "How optional analytics works in the Visual Plate iPhone app and how this website measures visits in aggregate."
+      },
+      "photo-improvement": {
+        "description": "How the optional Visual Plate photo improvement choice works, what is stored and how to change your choice."
+      },
+      "ai-processing": {
+        "description": "How Visual Plate can use AI processing to identify and describe a dish when the catalog cannot, and the choice you have."
+      },
+      "terms-privacy": {
+        "description": "Visual Plate Terms of Use and Privacy Policy on one page."
+      },
+      "credits": {
+        "description": "Sources and licences for the sample dish photographs shown in Visual Plate app screens and story templates."
+      }
+    }
+  },
   "releaseGates": [
     "Configure and verify approved prices in App Store Connect and test purchase/restore",
     "Verify real screenshots and feature availability",
