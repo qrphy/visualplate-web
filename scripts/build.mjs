@@ -173,5 +173,5 @@ await writeFile(
   new URL("404.html", out),
   '<!doctype html><html lang="en"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Visual Plate</title><h1>Page not found</h1><a href="/">Back to Visual Plate</a></html>',
 );
-await writeFile(new URL("robots.txt", out), "User-agent: *\nDisallow: /\n");
+await writeFile(new URL("robots.txt", out), "User-agent: *\nAllow: /\n");
 console.log(`Responsive design preview built: ${fileURLToPath(out)}`);
