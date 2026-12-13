@@ -67,7 +67,7 @@ On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (
 
 ### Website screen captures — 13 December 2026
 
-The Scan, results, dish detail, Library and photo editor images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files and the editor image is 420 × 913.
+The Scan, results, dish detail, Library and photo editor images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files and the editor image is 420 × 913. The iPhone Duo image comes from the inner display of an unfolded iPhone Duo simulator, placed in Apple’s device frame.
 
 ### Feature tour — 22 October 2026
 
