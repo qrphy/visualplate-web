@@ -63,7 +63,7 @@ const storySection = `<section class="story-section section wrap" id="share-your
     <p class="story-intro">${escape(stories.body)}</p>
     <ol class="story-steps">${stories.steps.map(step => `<li>${escape(step)}</li>`).join("")}</ol>
     <figure class="story-crop">
-      <img src="/screens/story/crop.webp" width="420" height="913" alt="Visual Plate photo editor showing a dish photo with crop and zoom controls" loading="lazy">
+      <div class="story-crop-phone device"><img src="/screens/story/crop.webp" width="420" height="913" alt="Visual Plate photo editor showing a dish photo with crop and zoom controls" loading="lazy"></div>
       <figcaption><strong>${escape(stories.cropCaption)}</strong><p>${escape(stories.photoNote)}</p></figcaption>
     </figure>
   </div>

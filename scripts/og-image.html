@@ -61,16 +61,23 @@
     /* The phone runs off the bottom edge so the dish photos stay readable in a small preview. */
     .phone {
       position: absolute;
-      left: 694px;
-      top: 56px;
-      width: 436px;
-      border: 8px solid #1c1c1e;
-      border-radius: 70px;
-      overflow: hidden;
+      left: 684px;
+      top: 44px;
+      width: 456px;
+      aspect-ratio: 1350 / 2760;
     }
     .phone img {
-      display: block;
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+    }
+    .phone .screen {
+      left: 5.333%;
+      top: 2.5%;
+      width: 89.334%;
+      height: 95%;
+      border-radius: 14.6% / 6.72%;
     }
   </style>
   <body>
@@ -79,6 +86,9 @@
       <h1>See what’s<br />on the menu.</h1>
       <p>Menu scanner for iPhone</p>
     </div>
-    <div class="phone"><img src="../public/screens/results-current.webp" alt="" /></div>
+    <div class="phone">
+      <img class="screen" src="../public/screens/results-current.webp" alt="" />
+      <img src="../public/brand/iphone-18-pro-silver.webp" alt="" />
+    </div>
   </body>
 </html>
