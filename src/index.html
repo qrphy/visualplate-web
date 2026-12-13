@@ -40,45 +40,48 @@
     </header>
     <div class="page-shell">
       <main id="main">
-        <section class="hero wrap" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <h1 id="hero-title">See what’s<br />on the menu.</h1>
-            <p class="hero-description">
-              Scan a menu to see dish images and descriptions before you order.
-            </p>
-            <a class="button button-primary" href="#download"
-              >Get Visual Plate</a
-            >
-            <p class="hero-note">Your first 5 dishes free with an account.</p>
-          </div>
-          <div class="hero-visual">
-            <div class="scene">
-              <div class="scene-view" role="img" aria-label="A Mexican menu on a restaurant table. An iPhone comes in over it, Visual Plate scans the menu, and the screen shows 5 dishes ready.">
-                <img class="scene-table" src="/hero/table.webp" width="1200" height="1920" alt="" fetchpriority="high" />
-                <img class="scene-soft" src="/hero/table-soft.webp" width="600" height="720" alt="" />
-                <div class="scene-phone device">
-                  <div class="scene-screen">
-                    <div class="finder">
-                      <div class="finder-table">
-                        <img src="/hero/table.webp" width="1200" height="1920" alt="" />
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">See what’s <br />on the menu.</h1>
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <p class="hero-description">
+                Scan a menu to see dish images and descriptions before you order.
+              </p>
+              <a class="button button-primary" href="#download"
+                >Get Visual Plate</a
+              >
+              <p class="hero-note">Your first 5 dishes free with an account.</p>
+            </div>
+            <div class="hero-visual">
+              <div class="scene">
+                <div class="scene-view" role="img" aria-label="A Mexican menu on a restaurant table. An iPhone comes in over it, Visual Plate scans the menu, and the screen shows 5 dishes ready.">
+                  <img class="scene-table" src="/hero/table.webp" width="2880" height="2016" alt="" fetchpriority="high" />
+                  <img class="scene-soft" src="/hero/table-soft.webp" width="960" height="672" alt="" />
+                  <div class="scene-phone device">
+                    <div class="scene-screen">
+                      <div class="finder">
+                        <div class="finder-table">
+                          <img src="/hero/table.webp" width="2880" height="2016" alt="" />
+                          <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <b></b>
+                      </div>
+                      <img class="scene-camera" src="/hero/camera.webp" width="804" height="1748" alt="" />
+                      <span class="shutter"></span>
+                      <span class="flash"></span>
+                      <div class="scene-results">
+                        <img src="/hero/results.webp" width="804" height="1748" alt="" />
                         <i></i><i></i><i></i><i></i><i></i>
                       </div>
-                      <b></b>
-                    </div>
-                    <img class="scene-camera" src="/hero/camera.webp" width="804" height="1748" alt="" />
-                    <span class="shutter"></span>
-                    <span class="flash"></span>
-                    <div class="scene-results">
-                      <img src="/hero/results.webp" width="804" height="1748" alt="" />
-                      <i></i><i></i><i></i><i></i><i></i>
                     </div>
                   </div>
                 </div>
+                <button class="scene-toggle" type="button" aria-label="Pause animation" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5h3v14H8zM13 5h3v14h-3z" /><path class="icon-play" d="M8 5l11 7-11 7z" /></svg>
+                </button>
               </div>
-              <button class="scene-toggle" type="button" aria-label="Pause animation" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5h3v14H8zM13 5h3v14h-3z" /><path class="icon-play" d="M8 5l11 7-11 7z" /></svg>
-              </button>
             </div>
+            <p class="hero-hint">Can’t read it? <br />Just scan it.</p>
           </div>
         </section>
         <div class="intro-strip wrap">
