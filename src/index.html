@@ -141,64 +141,21 @@
           </div>
         </section>
         {{STORIES}}
-        <section
-          class="personality-section wrap"
-          aria-labelledby="personality-title"
-        >
-          <div class="personality-copy">
-            <h2 id="personality-title">Choose your character.</h2>
-            <p>
-              Choose a profile picture and alternate app icon with a paid
-              subscription.
-            </p>
-            <span class="text-note"
-              >Profile characters &amp; alternate app icons</span
-            >
+        <section class="section wrap" id="plans" aria-labelledby="plans-title">
+          <div class="plans-panel">
+            <div class="plans-copy">
+              <div class="plans-characters" aria-hidden="true">
+                <img src="/brand/female-chef.png" alt="" width="160" height="160" loading="lazy" />
+                <img src="/brand/app-icon.png" alt="" width="190" height="190" loading="lazy" />
+                <img src="/brand/bear.png" alt="" width="160" height="160" loading="lazy" />
+              </div>
+              <h2 id="plans-title">{{PLAN_TITLE}}</h2>
+              <p>{{PLAN_BODY}}</p>
+              {{SHARED_FEATURES}}
+            </div>
+            <div class="plan-grid">{{PLANS}}</div>
+            <p class="plan-note"><strong>{{PLAN_COUNT}}</strong> {{PLAN_NOTE}}</p>
           </div>
-          <div
-            class="character-stack"
-            aria-label="A selection of Visual Plate character icons"
-          >
-            <img
-              class="character character-one"
-              src="/brand/female-chef.png"
-              alt="Female chef character"
-              width="160"
-              height="160"
-              loading="lazy"
-            /><img
-              class="character character-two"
-              src="/brand/app-icon.png"
-              alt="Original chef character"
-              width="190"
-              height="190"
-              loading="lazy"
-            /><img
-              class="character character-three"
-              src="/brand/bear.png"
-              alt="Bear character"
-              width="160"
-              height="160"
-              loading="lazy"
-            />
-          </div>
-        </section>
-        <section
-          class="section plans-section wrap"
-          id="plans"
-          aria-labelledby="plans-title"
-        >
-          <div class="section-heading">
-            <h2 id="plans-title">{{PLAN_TITLE}}</h2>
-            <p>
-              {{PLAN_BODY}}
-            </p>
-          </div>
-          <p class="plan-free-note">Start with 5 free dishes with an eligible new account. Choose a plan in the app when you’re ready.</p>
-          <div class="plan-grid">{{PLANS}}</div>
-          {{SHARED_FEATURES}}
-          <p class="plan-count-note">One dish means one opened dish result, not one menu photo.</p>
-          <p class="plan-note">{{PLAN_NOTE}} Subscribe inside the iPhone app.</p>
         </section>
         <section
           class="faq-section section wrap"

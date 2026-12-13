@@ -50,8 +50,8 @@
     ]
   },
   "plans": {
-    "title": "Make room for more discoveries.",
-    "body": "Every feature, whichever plan you choose. Choose how much you’d like to discover. A Visual Plate account is required to purchase, restore and use a subscription.",
+    "title": "Start with 5 free dishes.",
+    "body": "They come with an eligible new account. Want more? Choose a plan in the app.",
     "items": [
       {
         "id": "entry",
@@ -64,11 +64,10 @@
         "features": [
           "See dish photos and understand what’s on the menu",
           "Explore typical ingredients, origins and available nutrition notes",
-          "Save favourites and revisit opened dishes in your Library",
+          "Save favorites and reopen them in your Library at no extra cost",
           "Make it yours with all profile characters and app icons"
         ],
-        "audience": "For a few new favourites.",
-        "description": "A little room to follow your curiosity, from a local lunch to a weekend away."
+        "audience": "For a few new favorites."
       },
       {
         "id": "higher",
@@ -81,19 +80,19 @@
         "features": [
           "See dish photos and understand what’s on the menu",
           "Explore typical ingredients, origins and available nutrition notes",
-          "Save favourites and revisit opened dishes in your Library",
+          "Save favorites and reopen them in your Library at no extra cost",
           "Make it yours with all profile characters and app icons"
         ],
-        "audience": "For more stops along the way.",
-        "description": "More room for unfamiliar menus, longer trips and the dishes that catch your eye."
+        "audience": "For more stops along the way."
       }
     ],
     "premiumCharacterPlanMapping": [
       "entry",
       "higher"
     ],
-    "releaseNote": "US App Store prices. Prices vary by country or region; your local App Store purchase screen shows the price and subscription terms before confirmation. Subscriptions renew monthly unless canceled. Both plans have the same features; allowances renew each billing period and do not roll over.",
-    "sharedTitle": "Both plans include the full experience."
+    "countNote": "Each dish from a new scan counts, not each menu photo.",
+    "releaseNote": "Plans need a Visual Plate account and renew monthly until canceled. Unused dishes don’t roll over. These are US App Store prices; the app shows your local price before you buy.",
+    "sharedTitle": "Both plans include"
   },
   "faq": [
     {

@@ -78,6 +78,10 @@ The story, questions and orange closing sections come from commit `441b9e6`; the
 
 “From menu to meal” shows four steps in one row, laid out like the App Store pictures. Each `.shot` is a size container and everything inside it uses `cqw`, so a step scales like a picture. Up to 960 px the row scrolls sideways. There is no script; the section works without JavaScript.
 
+### Plans — 14 December 2026
+
+One panel holds the free dishes, the characters and the features both plans share on the left, and the two plans on the right. There is no separate character section. The plan cards have no buttons, because a plan can only be bought in the app. The counting rule (“Each dish from a new scan counts”) uses the wording of the app’s plans screen; change them together. Prices and dish counts come from `src/content/landing.json`, and the build fails if they differ from the approved offer.
+
 ### Hero scene — 14 December 2026
 
 The opening is orange and is itself the table: the menu, the cutlery and the limes lie directly on the page colour. It plays a 14-second loop: an iPhone comes in from below, scans the menu, shows the results screen, and a tap on Chilaquiles opens its detail screen. It is CSS animation over the five pictures in `public/hero/` and `public/screens/detail-chilaquiles.webp` (the same file as the “Know what’s in your dish” card), not a video file, so it stays sharp and needs no player.

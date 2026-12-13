@@ -46,13 +46,11 @@ const plans = content.plans.items.map((plan, index) => {
       JSON.stringify(plan.features) !== JSON.stringify(content.plans.items[0].features)) {
     throw new Error("Plan does not match the approved launch offer");
   }
-  return `<article class="plan-card${index === 1 ? " plan-more" : ""}">
-    <h3>${escape(plan.publicName)}</h3>
+  return `<article class="plan-card">
+    <h3>${escape(plan.publicName)}${index === 1 ? ` <span class="plan-tag">${escape(plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance)}× the dishes</span>` : ""}</h3>
     <p class="plan-audience">${escape(plan.audience)}</p>
-    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong><span> / month</span></p>
-    <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes to discover per month</p>
-    <p class="plan-fit">${escape(plan.description)}</p>
-    <p class="plan-difference">${index === 1 ? `${escape(plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance)}× the dishes of Standard. Same full experience.` : "The full experience, at a lighter price."}</p>
+    <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes per month</p>
+    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong> / month</p>
   </article>`;
 }).join("\n");
 const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
@@ -119,7 +117,7 @@ const homeStructuredData = {
     },
   ],
 };
-const shell = template.replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{PLAN_NOTE}}", escape(content.plans.releaseNote)).replace("{{SHARED_FEATURES}}", sharedFeatures).replaceAll("{{APP_STORE_URL}}", escape(appStoreUrl.href));
+const shell = template.replace("{{STORIES}}", storySection).replace("{{FAQ}}", faq).replace("{{PLANS}}", plans).replace("{{PLAN_TITLE}}", escape(content.plans.title)).replace("{{PLAN_BODY}}", escape(content.plans.body)).replace("{{PLAN_COUNT}}", escape(content.plans.countNote)).replace("{{PLAN_NOTE}}", escape(content.plans.releaseNote)).replace("{{SHARED_FEATURES}}", sharedFeatures).replaceAll("{{APP_STORE_URL}}", escape(appStoreUrl.href));
 const home = shell.replace("{{SEO_HEAD}}", seoHead({ ...seo.home, path: "/", structuredData: homeStructuredData }));
 if (home.includes("{{")) throw new Error("Unresolved template token");
 await rm(out, { recursive: true, force: true });
