@@ -425,51 +425,37 @@ summary:focus-visible {
   }
 }
 
-/* Floating navigation: clear at the top, translucent pearl glass while scrolling. */
+/* Navigation: clear at the top, a plain white bar while scrolling. */
 .page-shell {
   padding-top: 100px;
 }
 .header.wrap {
   position: fixed;
   z-index: 50;
-  top: max(16px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1288px, calc(100% - 48px));
+  inset: 0 0 auto;
+  width: 100%;
   margin: 0;
-  padding: 12px 18px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  isolation: isolate;
+  padding: max(14px, env(safe-area-inset-top)) max(48px, calc((100% - 1240px) / 2)) 14px;
+  border-bottom: 1px solid transparent;
   transition:
-    color 240ms ease,
-    background-color 240ms ease,
-    border-color 240ms ease,
-    box-shadow 240ms ease;
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 .header.is-scrolled {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.58);
-  border-color: rgba(255, 255, 255, 0.78);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(28, 28, 30, 0.06),
-    0 4px 24px rgba(28, 28, 30, 0.07);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
+  background: #fff;
+  border-color: #1c1c1e14;
 }
 .header .button-small {
   color: var(--ink);
-  border-radius: 999px;
 }
-.header.is-scrolled a:focus-visible {
-  outline-color: var(--ink);
+@media (max-width: 1250px) {
+  .header.wrap {
+    padding-inline: 50px;
+  }
 }
-@supports not (
-  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-) {
-  .header.is-scrolled {
-    background: #f5f4f2;
+@media (max-width: 1000px) {
+  .header.wrap {
+    padding-inline: 32px;
   }
 }
 @media (max-width: 700px) {
@@ -480,28 +466,11 @@ summary:focus-visible {
     padding-top: 86px;
   }
   .header.wrap {
-    width: calc(100% - 24px);
-    top: max(12px, env(safe-area-inset-top));
-    padding: 10px 12px;
+    padding: max(10px, env(safe-area-inset-top)) 20px 10px;
   }
   .header .brand {
     font-size: 17px;
     letter-spacing: -0.02em;
-  }
-}
-
-/* The white page slides away to reveal the footer beneath it. */
-.footer.footer-reveal {
-  position: sticky;
-  bottom: var(--footer-reveal-bottom, 0px);
-  z-index: 0;
-}
-.page-shell {
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer.footer-reveal {
-    position: relative;
   }
 }
 
@@ -575,8 +544,8 @@ summary:focus-visible {
     gap: 0;
     position: absolute;
     top: calc(100% + 8px);
-    right: 0;
-    width: min(300px, 100%);
+    right: 20px;
+    width: min(300px, calc(100% - 40px));
     padding: 12px;
     border-radius: 20px;
     background: #fff;
@@ -595,9 +564,6 @@ summary:focus-visible {
   }
 }
 @media (max-width: 700px) {
-  .header.wrap {
-    padding: 8px;
-  }
   .header .brand {
     font-size: 17px;
     gap: 6px;
@@ -684,10 +650,6 @@ summary:focus-visible {
  .faq-list details p {padding-right:0;}
 }
 
-/* On phones the footer fills the screen: the header would cover its first lines. */
-.header.wrap {transition:color 240ms ease,background-color 240ms ease,border-color 240ms ease,box-shadow 240ms ease,opacity 200ms ease;}
-.header.over-footer:not(:focus-within):not(:has(details[open])) {opacity:0;pointer-events:none;}
-
 /* ---------- Home ---------- */
 .visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .section {padding-top:140px;}
@@ -703,20 +665,23 @@ summary:focus-visible {
 
 /* One gray surface, one corner radius and straight edges; orange appears once, at the end. */
 .home h2 {font-size:clamp(36px,4.4vw,60px);line-height:1.06;}
-.section {padding-top:128px;}
+.section {padding-top:128px;scroll-margin-top:-72px;}
 .section-intro {margin-top:16px;font-size:19px;line-height:1.5;max-width:600px;}
 .section-intro a {text-decoration:underline;text-underline-offset:3px;}
 
-/* Opening: the visitor reads a real menu, and the phone shows the dish they touch. */
+/*
+  Opening: the visitor reads a real menu, and the phone shows the dish they touch.
+  Column widths follow the stage height; Safari would size automatic columns from the pictures.
+*/
 .hero {margin-top:-100px;padding:128px 0 72px;background:var(--page);border-radius:0 0 var(--radius) var(--radius);}
 .hero h1 {font-size:min(8.2vw,112px);line-height:1;letter-spacing:-.05em;font-weight:700;white-space:nowrap;}
 .hero h1 br {display:none;}
-.hero-stage {--stage:580px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:48px;margin-top:48px;height:var(--stage);}
+.hero-stage {--stage:580px;--menu:calc(var(--stage)*.7343);--phone:calc(var(--stage)*.4891);display:grid;grid-template-columns:minmax(0,1fr) var(--menu) var(--phone);column-gap:48px;margin-top:48px;height:var(--stage);}
 .hero-copy {display:flex;flex-direction:column;align-items:flex-start;}
 .hero-description {font-size:22px;line-height:1.4;max-width:310px;margin-bottom:28px;}
 .hero-note {font-size:15px;margin-top:16px;}
 .demo-hint {color:var(--ink);font-size:19px;line-height:1.35;font-weight:600;max-width:220px;margin-top:auto;}
-.menu-paper {position:relative;height:var(--stage);aspect-ratio:1100/1498;box-shadow:0 14px 36px #0000001a;}
+.menu-paper {position:relative;width:var(--menu);height:var(--stage);box-shadow:0 14px 36px #0000001a;}
 .menu-paper>img {width:100%;height:100%;border-radius:6px;}
 .scan-frame,.menu-dishes button {position:absolute;left:4.2%;width:91.6%;top:var(--row-top,80.6%);height:var(--row-height,8.4%);}
 .scan-frame {
@@ -736,7 +701,7 @@ summary:focus-visible {
 .menu-dishes button:hover {background:#1c1c1e0d;}
 .menu-dishes button:focus-visible {outline:3px solid var(--ink);outline-offset:2px;}
 .menu-dishes button span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-.hero-phone {height:var(--stage);}
+.hero-phone {width:var(--phone);height:var(--stage);}
 .demo-screens {overflow:hidden;background:var(--page);}
 .demo-screens img {position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .24s ease;}
 .demo-screens img:only-child,.demo-screens img.is-current {opacity:1;}
@@ -803,7 +768,7 @@ summary:focus-visible {
  .hero h1 {font-size:min(14.6vw,96px);}
  .hero h1 br {display:inline;}
  /* Menu and phone share one row at the same height, so a touch and its answer stay in view. */
- .hero-stage {--stage:min(560px,calc((100vw - 52px)*.818));grid-template-columns:auto auto;justify-content:space-between;gap:32px 12px;height:auto;margin-top:20px;}
+ .hero-stage {--stage:min(560px,calc((100vw - 52px)*.818));grid-template-columns:var(--menu) var(--phone);justify-content:space-between;gap:32px 12px;height:auto;margin-top:20px;}
  .hero-copy {grid-column:1/-1;}
  .hero-description {font-size:19px;max-width:380px;margin-bottom:22px;}
  .demo-hint {margin-top:36px;max-width:none;}
@@ -820,15 +785,16 @@ summary:focus-visible {
 }
 @media(max-width:700px){
  :root {--radius:28px;}
- .section {padding-top:80px;}
+ .section {padding-top:80px;scroll-margin-top:-40px;}
  .section-intro {font-size:17px;}
  .hero {margin-top:-86px;padding:104px 0 36px;}
  /* Too narrow for both side by side: the menu keeps rows a finger can hit, the phone follows at the same width. */
  .hero {overflow:hidden;padding-bottom:0;}
  .hero-stage {grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px;}
  .hero-copy {justify-self:stretch;}
- .menu-paper,.hero-phone {width:min(84%,340px);height:auto;}
- .hero-phone {margin-bottom:-70%;}
+ .hero-stage {--menu:min(84vw - 34px,340px);--phone:var(--menu);}
+ .menu-paper {height:calc(var(--menu)*1.3618);}
+ .hero-phone {height:calc(var(--phone)*2.0444);margin-bottom:calc(var(--phone)*-.85);}
  .tiles,.story-cards,.duo-tile,.plan-grid {margin-top:32px;}
  .story-cards {margin-inline:-20px;padding-inline:20px;scroll-padding-left:20px;}
  .duo-tile {padding:28px 14px;}

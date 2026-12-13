@@ -76,4 +76,4 @@ The opening shows the sample menu bundled in the app next to an iPhone. Touching
 
 After the opening: three steps, four story templates, iPhone Duo, plans, questions and the download panel. The page keeps to one gray surface (`--page`), one corner radius (`--radius`), straight elements and a shared three-column grid; the steps show the phone at one size. Orange marks the scan frame and fills only the download panel. Avoid CSS `filter` on pictures: it drew a black square in WebKit.
 
-Checked with Playwright in Chromium and WebKit: 320 to 1920 px without horizontal overflow, every dish by touch and by keyboard, reduced motion and no JavaScript.
+Checked with Playwright in Chromium and WebKit: 320 to 1920 px without horizontal overflow, every dish by touch and by keyboard, reduced motion and no JavaScript. Playwright’s WebKit is not enough for layout: it showed the opening correctly while Safari squeezed its text column to nothing, because automatic grid columns took the pictures’ own width. Keep explicit column widths there and look at layout changes in Safari itself.

@@ -1,57 +1,10 @@
-const footer = document.querySelector(".footer");
-const pageShell = document.querySelector(".page-shell");
 const header = document.querySelector(".header");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let pending = false;
-
-const updateScroll = () => {
-  header?.classList.toggle("is-scrolled", window.scrollY > 32);
-  if (header && pageShell)
-    header.classList.toggle("over-footer",
-      pageShell.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom);
-  pending = false;
-};
-const scheduleScroll = () => {
-  if (!pending) {
-    pending = true;
-    window.requestAnimationFrame(updateScroll);
-  }
-};
-const updateFooter = () => {
-  if (footer) {
-    // Reveal tall footers below the header, then let the rest scroll into view.
-    footer.style.setProperty(
-      "--footer-reveal-bottom",
-      `${Math.min(0, window.innerHeight - 112 - footer.offsetHeight)}px`,
-    );
-    footer.classList.toggle("footer-reveal", !reducedMotion.matches);
-  }
-  scheduleScroll();
-};
-window.addEventListener("scroll", scheduleScroll, { passive: true });
-window.addEventListener("resize", updateFooter);
-window.addEventListener("pageshow", updateFooter);
-reducedMotion.addEventListener("change", updateFooter);
-if (footer) {
-  if ("ResizeObserver" in window)
-    new ResizeObserver(updateFooter).observe(footer);
-  footer.addEventListener("focusin", (event) => {
-    // Keyboard users can reveal links still covered by the foreground page.
-    if (!pageShell) return;
-    const link = event.target.getBoundingClientRect();
-    const shellBottom = pageShell.getBoundingClientRect().bottom;
-    if (link.top < 112 || link.bottom > window.innerHeight || shellBottom > link.top) {
-      const linkBottom = link.bottom - footer.getBoundingClientRect().top;
-      window.scrollTo({
-        top: window.scrollY + shellBottom - 112 +
-          Math.max(0, linkBottom - (window.innerHeight - 112 - 16)),
-        behavior: "instant",
-      });
-    }
-  });
-}
-updateFooter();
-updateScroll();
+const updateHeader = () =>
+  header?.classList.toggle("is-scrolled", window.scrollY > 8);
+window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("pageshow", updateHeader);
+updateHeader();
 
 const mobileMenu = document.querySelector(".mobile-menu");
 const closeMenu = () => {
