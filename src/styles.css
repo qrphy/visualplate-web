@@ -250,9 +250,10 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
   text-underline-offset: 5px;
 }
 /*
-  The hero plays like a short film: a menu on a table, an iPhone comes in from below, scans it and
-  shows the real results screen. Everything is sized in the scene's own height (cqh), so it scales
-  like a picture. The rules here draw the last frame; the motion only runs when it is welcome.
+  The hero plays like a short film: a menu on a table, an iPhone comes in from below, scans it,
+  shows the real results screen and opens one dish. Everything is sized in the scene's own height
+  (cqh), so it scales like a picture. The rules here draw the still frame, the five dishes; the
+  motion only runs when it is welcome.
 */
 .scene {
   position: relative;
@@ -301,6 +302,7 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
 }
 .scene-camera,
 .scene-results,
+.scene-list,
 .scene-results img {
   position: absolute;
   inset: 0;
@@ -386,6 +388,28 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
 .scene-results i:nth-of-type(3) { top: 62.204%; background-position-y: 50%; }
 .scene-results i:nth-of-type(4) { top: 74.561%; background-position-y: 75%; }
 .scene-results i:nth-of-type(5) { top: 86.918%; background-position-y: 100%; }
+.scene-tap {
+  position: absolute;
+  left: 4.975%;
+  top: 86.918%;
+  width: 90.05%;
+  height: 10.984%;
+  border-radius: 5.5% / 20.8%;
+  background: rgba(28, 28, 30, 0.12);
+  opacity: 0;
+}
+/* Parked past the edge by more than its shadow reaches. */
+.scene-results .scene-detail {
+  transform: translateX(110%);
+  box-shadow: 0 0 3cqh rgba(28, 28, 30, 0.22);
+}
+/* The clock and the battery stay put while the screens change under them. */
+.scene-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6.3%;
+  background: url("/hero/results.webp") 0 0 / 100% auto no-repeat;
+}
 .scene-toggle {
   position: absolute;
   right: 12px;
@@ -422,19 +446,22 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
     display: none;
   }
 }
-/* One 12 second loop; every part shares its length, and the delays only shift parts the phone hides. */
+/* One 14 second loop; every part shares its length, and the delays only shift parts the phone hides. */
 @media (prefers-reduced-motion: no-preference) {
   .scene-table,
   .scene-soft,
   .scene-phone,
   .scene-results,
   .scene-results i,
+  .scene-list,
+  .scene-tap,
+  .scene-detail,
   .finder-table,
   .finder-table i,
   .finder b,
   .shutter,
   .flash {
-    animation: 12s linear infinite both;
+    animation: 14s linear infinite both;
   }
   .scene-table { animation-name: scene-table; }
   .scene-soft { animation-name: scene-soft; }
@@ -446,6 +473,9 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
   .flash { animation-name: scene-flash; }
   .scene-results { animation-name: scene-results; }
   .scene-results i { animation-name: scene-row; }
+  .scene-list { animation-name: scene-list; }
+  .scene-tap { animation-name: scene-tap; }
+  .scene-detail { animation-name: scene-detail; }
   .finder-table i:nth-of-type(1) { animation-delay: 0.44s; }
   .finder-table i:nth-of-type(2) { animation-delay: 0.76s; }
   .finder-table i:nth-of-type(3) { animation-delay: 0.89s; }
@@ -462,54 +492,67 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
   }
 }
 @keyframes scene-phone {
-  0%, 11% { transform: translateY(112cqh) rotate(7deg); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
-  24%, 88% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-  95%, 100% { transform: translateY(112cqh) rotate(-4deg); }
+  0%, 9.5% { transform: translateY(112cqh) rotate(7deg); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
+  20.5%, 90% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  96%, 100% { transform: translateY(112cqh) rotate(-4deg); }
 }
 @keyframes scene-finder {
-  0%, 11% { transform: translateY(-28cqh); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
-  24%, 100% { transform: none; }
+  0%, 9.5% { transform: translateY(-28cqh); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
+  20.5%, 100% { transform: none; }
 }
 @keyframes scene-table {
-  0%, 15% { opacity: 1; animation-timing-function: ease-in-out; }
-  25%, 87% { opacity: 0; animation-timing-function: ease-in-out; }
-  94%, 100% { opacity: 1; }
+  0%, 13% { opacity: 1; animation-timing-function: ease-in-out; }
+  21.5%, 89% { opacity: 0; animation-timing-function: ease-in-out; }
+  95%, 100% { opacity: 1; }
 }
 @keyframes scene-soft {
-  0%, 13% { opacity: 0; animation-timing-function: ease-in-out; }
-  23%, 88% { opacity: 1; animation-timing-function: ease-in-out; }
-  95%, 100% { opacity: 0; }
+  0%, 11% { opacity: 0; animation-timing-function: ease-in-out; }
+  19.5%, 90% { opacity: 1; animation-timing-function: ease-in-out; }
+  96%, 100% { opacity: 0; }
 }
 @keyframes scene-press {
-  0%, 26.5% { transform: none; animation-timing-function: ease-out; }
-  28% { transform: scale(0.84); animation-timing-function: ease-out; }
-  30%, 100% { transform: none; }
+  0%, 22.7% { transform: none; animation-timing-function: ease-out; }
+  24% { transform: scale(0.84); animation-timing-function: ease-out; }
+  25.7%, 100% { transform: none; }
 }
 @keyframes scene-flash {
-  0%, 28% { opacity: 0; }
-  28.6% { opacity: 0.7; animation-timing-function: ease-out; }
-  31.5%, 100% { opacity: 0; }
+  0%, 24% { opacity: 0; }
+  24.5% { opacity: 0.7; animation-timing-function: ease-out; }
+  27%, 100% { opacity: 0; }
 }
 @keyframes scene-scan {
-  0%, 31% { opacity: 0; transform: translateY(-9.4cqh); }
-  32% { opacity: 1; transform: translateY(-6cqh); animation-timing-function: linear; }
-  45% { opacity: 1; transform: translateY(38cqh); }
-  46%, 100% { opacity: 0; transform: translateY(41cqh); }
+  0%, 26.6% { opacity: 0; transform: translateY(-9.4cqh); }
+  27.4% { opacity: 1; transform: translateY(-6cqh); animation-timing-function: linear; }
+  38.6% { opacity: 1; transform: translateY(38cqh); }
+  39.4%, 100% { opacity: 0; transform: translateY(41cqh); }
 }
 @keyframes scene-mark {
-  0%, 32% { opacity: 0; animation-timing-function: ease-out; }
-  34%, 85% { opacity: 1; }
+  0%, 27.4% { opacity: 0; animation-timing-function: ease-out; }
+  29.1%, 85% { opacity: 1; }
   86%, 100% { opacity: 0; }
 }
 @keyframes scene-results {
-  0%, 48.5% { opacity: 0; transform: translateY(3%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  51.5%, 96% { opacity: 1; transform: none; }
-  96.1%, 100% { opacity: 0; transform: translateY(3%); }
+  0%, 41.6% { opacity: 0; transform: translateY(3%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  44.1%, 96.4% { opacity: 1; transform: none; }
+  96.5%, 100% { opacity: 0; transform: translateY(3%); }
 }
 @keyframes scene-row {
-  0%, 50.5% { opacity: 0; transform: translateY(30%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  54.5%, 96% { opacity: 1; transform: none; }
-  96.1%, 100% { opacity: 0; transform: translateY(30%); }
+  0%, 43.3% { opacity: 0; transform: translateY(30%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  46.7%, 96.4% { opacity: 1; transform: none; }
+  96.5%, 100% { opacity: 0; transform: translateY(30%); }
+}
+@keyframes scene-tap {
+  0%, 60.7% { opacity: 0; animation-timing-function: ease-out; }
+  61.6%, 63% { opacity: 1; animation-timing-function: ease-out; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes scene-list {
+  0%, 62.3% { transform: none; animation-timing-function: cubic-bezier(0.3, 0.75, 0.2, 1); }
+  66.3%, 100% { transform: translateX(-30%); }
+}
+@keyframes scene-detail {
+  0%, 62.3% { transform: translateX(110%); animation-timing-function: cubic-bezier(0.3, 0.75, 0.2, 1); }
+  66.3%, 100% { transform: none; }
 }
 /*
   Apple's iPhone 18 Pro frame (1350 x 2760) over a full 1206 x 2622 app capture.
