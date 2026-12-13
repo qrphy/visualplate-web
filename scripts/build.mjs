@@ -21,7 +21,12 @@ const escape = (value) =>
         char
       ],
   );
-const template = await readFile(new URL("src/index.html", root), "utf8");
+// A changed file gets a new address, so browsers never pair a new page with a stored older stylesheet.
+const versioned = async (name) =>
+  `/${name}?v=${createHash("sha256").update(await readFile(new URL(`src/${name}`, root))).digest("hex").slice(0, 10)}`;
+const template = (await readFile(new URL("src/index.html", root), "utf8"))
+  .replace('href="/styles.css"', `href="${await versioned("styles.css")}"`)
+  .replace('src="/site.js"', `src="${await versioned("site.js")}"`);
 const faq = content.faq
   .map(
     ({ q, a }) =>
