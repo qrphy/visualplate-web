@@ -213,32 +213,263 @@ h1 {
   align-items: center;
 }
 .hero-visual {
-  height: 650px;
-  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 }
-.hero-disc {
+/*
+  The hero plays like a short film: a menu on a table, an iPhone comes in from below, scans it and
+  shows the real results screen. Everything is sized in the scene's own height (cqh), so it scales
+  like a picture. The rules here draw the last frame; the motion only runs when it is welcome.
+*/
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 5 / 6;
+  container-type: size;
+  border-radius: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #5b3a28;
+}
+.scene-view {
   position: absolute;
-  width: 490px;
-  height: 490px;
-  border-radius: 50%;
-  background: var(--page);
-  top: 90px;
+  inset: 0;
+}
+.scene-table,
+.scene-soft {
+  position: absolute;
+  top: 0;
   left: 50%;
-  transform: translateX(-50%);
+  width: 83.334cqh;
+  max-width: none;
+  margin-left: -41.667cqh;
 }
-.hero-disc:after {
-  content: "";
+.scene-table {
+  height: 133.334cqh;
+}
+.scene-soft {
+  height: 100cqh;
+}
+.scene .scene-phone {
   position: absolute;
-  inset: 18px;
-  border: 1px solid #dedcd6;
-  border-radius: 50%;
+  top: 4cqh;
+  left: 50%;
+  height: 92cqh;
+  margin-left: -22.5cqh;
 }
-.phone {
-  width: 296px;
-  transform: rotate(7deg);
+.scene .scene-phone::before {
+  box-shadow: 0 3cqh 7cqh rgba(24, 12, 4, 0.5), 0 1cqh 2cqh rgba(24, 12, 4, 0.3);
+}
+.scene-screen {
+  position: absolute;
+  left: 5.333%;
+  top: 2.5%;
+  width: 89.334%;
+  height: 95%;
+  border-radius: 14.6% / 6.72%;
+  overflow: hidden;
+  background: #0f0f0f;
+}
+.scene-camera,
+.scene-results,
+.scene-results img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* What the phone's camera sees: the same table, smaller, centred on the menu. */
+.finder {
+  position: absolute;
+  left: 4.8%;
+  top: 14.1%;
+  width: 90.4%;
+  height: 55.5%;
+  overflow: hidden;
+}
+.finder-table {
+  position: absolute;
+  top: -3.1cqh;
+  left: 50%;
+  width: 51.667cqh;
+  height: 82.667cqh;
+  margin-left: -25.834cqh;
+}
+.finder-table img {
+  width: 100%;
+  height: 100%;
+}
+.finder-table i {
+  position: absolute;
+  height: 1.72%;
+  border-radius: 0.5cqh;
+  background: rgba(231, 79, 56, 0.24);
+  box-shadow: 0 0 0 0.22cqh var(--accent);
+  transform: rotate(2.2deg);
+  opacity: 0;
+}
+.finder-table i:nth-of-type(1) { left: 25.6%; top: 22.75%; width: 13.8%; }
+.finder-table i:nth-of-type(2) { left: 25.1%; top: 32.15%; width: 18.7%; }
+.finder-table i:nth-of-type(3) { left: 24.9%; top: 35.95%; width: 20.9%; }
+.finder-table i:nth-of-type(4) { left: 24.5%; top: 43.9%; width: 7.8%; }
+.finder-table i:nth-of-type(5) { left: 24.1%; top: 47.75%; width: 13.9%; }
+.finder b {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9cqh;
+  border-bottom: 0.45cqh solid #fff;
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.34));
+  opacity: 0;
+}
+.shutter {
+  position: absolute;
+  left: 42.54%;
+  top: 86.94%;
+  width: 14.92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+.flash {
+  position: absolute;
+  left: 4.975%;
+  top: 14.19%;
+  width: 90.05%;
+  height: 55.23%;
+  border-radius: 7.4% / 5.5%;
+  background: #fff;
+  opacity: 0;
+}
+.scene-results i {
+  position: absolute;
+  left: 4.975%;
+  top: 37.49%;
+  width: 90.05%;
+  height: 10.984%;
+  background: url("/hero/rows.webp") 0 0 / 100% 500% no-repeat;
+}
+.scene-results i:nth-of-type(2) { top: 49.847%; background-position-y: 25%; }
+.scene-results i:nth-of-type(3) { top: 62.204%; background-position-y: 50%; }
+.scene-results i:nth-of-type(4) { top: 74.561%; background-position-y: 75%; }
+.scene-results i:nth-of-type(5) { top: 86.918%; background-position-y: 100%; }
+.scene-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(28, 28, 30, 0.62);
+  cursor: pointer;
+}
+.scene-toggle[hidden] {
+  display: none;
+}
+.scene-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+}
+.scene .icon-play,
+.scene.is-paused .icon-pause {
+  display: none;
+}
+.scene.is-paused .icon-play {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-toggle {
+    display: none;
+  }
+}
+/* One 12 second loop; every part shares its length, and the delays only shift parts the phone hides. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-soft,
+  .scene-phone,
+  .scene-results,
+  .scene-results i,
+  .finder-table,
+  .finder-table i,
+  .finder b,
+  .shutter,
+  .flash {
+    animation: 12s linear infinite both;
+  }
+  .scene-soft { animation-name: scene-soft; }
+  .scene-phone { animation-name: scene-phone; }
+  .finder-table { animation-name: scene-finder; }
+  .finder-table i { animation-name: scene-mark; }
+  .finder b { animation-name: scene-scan; }
+  .shutter { animation-name: scene-press; }
+  .flash { animation-name: scene-flash; }
+  .scene-results { animation-name: scene-results; }
+  .scene-results i { animation-name: scene-row; }
+  .finder-table i:nth-of-type(1) { animation-delay: 0.44s; }
+  .finder-table i:nth-of-type(2) { animation-delay: 0.76s; }
+  .finder-table i:nth-of-type(3) { animation-delay: 0.89s; }
+  .finder-table i:nth-of-type(4) { animation-delay: 1.15s; }
+  .finder-table i:nth-of-type(5) { animation-delay: 1.28s; }
+  .scene-results i:nth-of-type(2) { animation-delay: 0.09s; }
+  .scene-results i:nth-of-type(3) { animation-delay: 0.18s; }
+  .scene-results i:nth-of-type(4) { animation-delay: 0.27s; }
+  .scene-results i:nth-of-type(5) { animation-delay: 0.36s; }
+  .scene.is-waiting *,
+  .scene.is-paused *,
+  .scene.is-away * {
+    animation-play-state: paused;
+  }
+}
+@keyframes scene-phone {
+  0%, 11% { transform: translateY(112cqh) rotate(7deg); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
+  24%, 88% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  95%, 100% { transform: translateY(112cqh) rotate(-4deg); }
+}
+@keyframes scene-finder {
+  0%, 11% { transform: translateY(-28cqh); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
+  24%, 100% { transform: none; }
+}
+@keyframes scene-soft {
+  0%, 13% { opacity: 0; animation-timing-function: ease-in-out; }
+  23%, 88% { opacity: 1; animation-timing-function: ease-in-out; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes scene-press {
+  0%, 26.5% { transform: none; animation-timing-function: ease-out; }
+  28% { transform: scale(0.84); animation-timing-function: ease-out; }
+  30%, 100% { transform: none; }
+}
+@keyframes scene-flash {
+  0%, 28% { opacity: 0; }
+  28.6% { opacity: 0.7; animation-timing-function: ease-out; }
+  31.5%, 100% { opacity: 0; }
+}
+@keyframes scene-scan {
+  0%, 31% { opacity: 0; transform: translateY(-9.4cqh); }
+  32% { opacity: 1; transform: translateY(-6cqh); animation-timing-function: linear; }
+  45% { opacity: 1; transform: translateY(38cqh); }
+  46%, 100% { opacity: 0; transform: translateY(41cqh); }
+}
+@keyframes scene-mark {
+  0%, 32% { opacity: 0; animation-timing-function: ease-out; }
+  34%, 85% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+@keyframes scene-results {
+  0%, 48.5% { opacity: 0; transform: translateY(3%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  51.5%, 96% { opacity: 1; transform: none; }
+  96.1%, 100% { opacity: 0; transform: translateY(3%); }
+}
+@keyframes scene-row {
+  0%, 50.5% { opacity: 0; transform: translateY(30%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  54.5%, 96% { opacity: 1; transform: none; }
+  96.1%, 100% { opacity: 0; transform: translateY(30%); }
 }
 /*
   Apple's iPhone 18 Pro frame (1350 x 2760) over a full 1206 x 2622 app capture.
@@ -606,14 +837,6 @@ h1 {
   .hero {
     gap: 20px;
   }
-  .hero-disc {
-    width: 410px;
-    height: 410px;
-    top: 125px;
-  }
-  .hero-visual {
-    height: 630px;
-  }
   .qr-card {
     width: 142px;
     right: 14px;
@@ -656,17 +879,6 @@ h1 {
   .hero {
     gap: 25px;
     min-height: 690px;
-  }
-  .hero-visual {
-    height: 570px;
-  }
-  .phone {
-    width: 254px;
-  }
-  .hero-disc {
-    width: 340px;
-    height: 340px;
-    top: 110px;
   }
   .hero-description {
     font-size: 16px;
@@ -766,19 +978,12 @@ h1 {
     margin-top: 19px;
   }
   .hero-visual {
-    height: 590px;
-    max-width: 400px;
-    width: 100%;
-    margin: 20px auto 0;
+    justify-content: center;
+    margin-top: 28px;
   }
-  .phone {
-    width: 251px;
-    transform: rotate(6deg);
-  }
-  .hero-disc {
-    width: 310px;
-    height: 310px;
-    top: 120px;
+  .scene {
+    max-width: 440px;
+    border-radius: 28px;
   }
   .intro-strip {
     gap: 15px;
@@ -1067,17 +1272,17 @@ h1 {
 .legal-main {
   overflow-wrap: anywhere;
 }
+@media (max-width: 1100px) {
+  .scene {
+    aspect-ratio: 3 / 4;
+  }
+}
 @media (min-width: 701px) and (max-width: 1100px) {
   .hero {
     gap: 32px;
   }
   h1 {
     font-size: clamp(46px, 5.8vw, 61px);
-  }
-  .hero-disc {
-    width: min(100%, 340px);
-    height: auto;
-    aspect-ratio: 1;
   }
 
   .personality-section {
@@ -1169,14 +1374,6 @@ h1 {
   }
   .hero {
     padding-top: 24px;
-  }
-  .hero-visual {
-    height: 550px;
-  }
-  .hero-disc {
-    width: min(100%, 310px);
-    height: auto;
-    aspect-ratio: 1;
   }
   .hero-note {
     font-size: 13px;

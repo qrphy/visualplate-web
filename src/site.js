@@ -81,3 +81,24 @@ document.addEventListener("keydown", (event) => {
   }
 });
 window.matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
+
+// The hero scene waits for its pictures, rests while it is out of view, and can be paused.
+const scene = document.querySelector(".scene");
+if (scene) {
+  const toggle = scene.querySelector(".scene-toggle");
+  scene.classList.add("is-waiting");
+  const start = () => scene.classList.remove("is-waiting");
+  const rows = new Image();
+  rows.src = "/hero/rows.webp";
+  Promise.all([rows, ...scene.querySelectorAll("img")].map((image) =>
+    image.decode().catch(() => {}))).then(start);
+  window.setTimeout(start, 5000);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const paused = scene.classList.toggle("is-paused");
+    toggle.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+  });
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver(([entry]) =>
+      scene.classList.toggle("is-away", !entry.isIntersecting)).observe(scene);
+}

@@ -77,3 +77,7 @@ The story, questions and orange closing sections come from commit `441b9e6`; the
 ### Four steps — 14 December 2026
 
 “From menu to meal” shows four steps in one row, laid out like the App Store pictures. Each `.shot` is a size container and everything inside it uses `cqw`, so a step scales like a picture. Up to 960 px the row scrolls sideways. There is no script; the section works without JavaScript.
+
+### Hero scene — 14 December 2026
+
+The hero plays a 12-second loop: a menu on a table, an iPhone comes in from below, scans the menu and shows the results screen. It is CSS animation over five pictures in `public/hero/`, not a video file, so it stays sharp and needs no player. `table.webp` is a Blender render (the app’s sample menu; CC0 wood, bowl and limes from Poly Haven). `camera.webp`, `results.webp` and `rows.webp` are cut from 1.0.3 simulator captures; the camera area is transparent and shows the same table. The scan line and the marks on the dish names illustrate the scan and are not app interface. `.scene` sizes everything in `cqh`. With reduced motion the last frame stands still; `src/site.js` waits for the pictures, rests the loop off screen and runs the pause button. WebKit’s `takeSnapshot` does not show running opacity animations: pause and seek them before taking a picture.
