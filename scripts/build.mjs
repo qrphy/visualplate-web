@@ -61,13 +61,10 @@ const stories = content.stories;
 if (stories.templates.map(({ id }) => id).join(",") !== "terracotta,cozy,instant,diary") {
   throw new Error("Expected the four approved story templates");
 }
-const storySection = `<section class="story-section section" id="share-your-discoveries" aria-labelledby="story-title">
-  <div class="wrap">
-    <h2 id="story-title">${escape(stories.title)}</h2>
-    <p class="story-intro">${escape(stories.body)}</p>
-  </div>
+const storySection = `<section class="section wrap" id="share-your-discoveries" aria-labelledby="story-title">
+  <h2 id="story-title">${escape(stories.title)}</h2>
+  <p class="section-intro">${escape(stories.body)} ${escape(stories.previewNote)} <a href="/credits/">Photo credits</a></p>
   <ul class="story-cards" aria-label="${escape(stories.galleryLabel)}" tabindex="0">${stories.templates.map(({ id, label, alt }) => `<li class="story-card"><a href="/screens/story/${escape(id)}-720.webp" aria-label="Open full-size ${escape(label)} story example"><img src="/screens/story/${escape(id)}-720.webp" width="720" height="1280" alt="${escape(alt)}" loading="lazy"><span>${escape(label)}</span></a></li>`).join("")}</ul>
-  <p class="story-preview-note wrap">${escape(stories.previewNote)} <a href="/credits/">Photo credits</a></p>
 </section>`;
 
 const appStoreUrl = new URL(content.appStoreUrl);

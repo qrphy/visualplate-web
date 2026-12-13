@@ -72,8 +72,8 @@ The camera, results, dish detail and Library images show the 1.0.3 design. They 
 
 ### Home page layout — 14 December 2026
 
-The opening shows the sample menu bundled in the app next to an iPhone. Touching a dish on the menu moves the scan frame to its line and opens that dish on the phone (`.hero-stage` in `src/index.html`, last block of `src/site.js`). The line positions are percentages of `public/screens/sample-menu.webp`; measure them again if that picture changes. On arrival the frame reads the menu once from top to bottom, unless the visitor asks for reduced motion. Without JavaScript the menu and one dish stay visible and the buttons are hidden.
+The opening shows the sample menu bundled in the app next to an iPhone. Touching a dish on the menu moves the scan frame to its line and opens that dish on the phone (`.hero-stage` in `src/index.html`, last block of `src/site.js`). The line positions are percentages of `public/screens/sample-menu.webp`; measure them again if that picture changes. The picture is the bundled menu without its tiled border. On arrival the frame reads the menu once from top to bottom, unless the visitor asks for reduced motion. Without JavaScript the menu and one dish stay visible and the buttons are hidden.
 
-After the opening: four feature tiles, four story templates, iPhone Duo and dark mode, plans, questions and the download section. Food cut-outs are in `public/cutouts/`. Avoid CSS `filter` on them: it drew a black square in WebKit.
+After the opening: three steps, four story templates, iPhone Duo, plans, questions and the download panel. The page keeps to one gray surface (`--page`), one corner radius (`--radius`), straight elements and a shared three-column grid; the steps show the phone at one size. Orange marks the scan frame and fills only the download panel. Avoid CSS `filter` on pictures: it drew a black square in WebKit.
 
 Checked with Playwright in Chromium and WebKit: 320 to 1920 px without horizontal overflow, every dish by touch and by keyboard, reduced motion and no JavaScript.
