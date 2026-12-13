@@ -12,7 +12,7 @@ Visual Plate is an iPhone app for exploring unfamiliar dishes. Take a menu photo
 Eligible new accounts receive a **one-time allowance for 5 dish results**. The allowance counts opened dishes, not menu photos; it is not a recurring subscription trial. Standard includes **100 dish results for US$4.99/month**; Plus includes **300 for US$9.99/month**. Both plans include the same features, including all profile characters and app icons. Allowances renew each billing period without rollover. Local App Store prices may vary. Subscriptions and purchase restoration are handled inside the iPhone app. A Visual Plate account is required to purchase, restore and use a subscription.
 
 <p align="center">
-  <img src="public/screens/scan-current.webp" width="280" alt="Visual Plate Scan screen offering five free dish results">
+  <img src="public/screens/results-current.webp" width="280" alt="Visual Plate menu results listing five Mexican dishes with their photos">
 </p>
 
 ## What this repository contains
@@ -68,12 +68,12 @@ On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (
 
 ### Website screen captures — 13 December 2026
 
-The Scan, results, dish detail, Library and photo editor images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files and the editor image is 420 × 913. The iPhone Duo image comes from the inner display of an unfolded iPhone Duo simulator, placed in Apple’s device frame. Every iPhone capture is shown inside Apple’s iPhone 18 Pro (Silver) frame: `public/brand/iphone-18-pro-silver.webp` is laid over the capture by the `.device` rules in `src/styles.css`, so captures stay plain screenshots.
+The camera, results, dish detail and Library images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 or 804 × 1748 WebP files. The iPhone Duo image comes from the inner display of an unfolded iPhone Duo simulator, placed in Apple’s device frame. Every iPhone capture is shown inside Apple’s iPhone 18 Pro (Silver) frame: `public/brand/iphone-18-pro-silver.webp` is laid over the capture by the `.device` rules in `src/styles.css`, so captures stay plain screenshots.
 
-### Feature tour — 22 October 2026
+### Home page layout — 14 December 2026
 
-The four-screen tour uses current Scan, menu results, dish detail and saved Library views. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile uses the same single screen with four selection dots and the selected description. JavaScript-disabled pages retain all four screens alongside their descriptions. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
+The opening shows the sample menu bundled in the app next to an iPhone. Touching a dish on the menu moves the scan frame to its line and opens that dish on the phone (`.hero-stage` in `src/index.html`, last block of `src/site.js`). The line positions are percentages of `public/screens/sample-menu.webp`; measure them again if that picture changes. On arrival the frame reads the menu once from top to bottom, unless the visitor asks for reduced motion. Without JavaScript the menu and one dish stay visible and the buttons are hidden.
 
-Validation: `npm run check`, `npm run build`, and Playwright at 320, 390, 768 and 1440 px; no horizontal overflow, all four desktop selections, keyboard activation, mobile screen visibility and no-JavaScript fallback verified. Existing immutable legal hashes pass the build gate.
+After the opening: four feature tiles, four story templates, iPhone Duo and dark mode, plans, questions and the download section. Food cut-outs are in `public/cutouts/`. Avoid CSS `filter` on them: it drew a black square in WebKit.
 
-The tour pagination works on desktop and mobile, shares selection with desktop feature cards and supports Left/Right, Home and End keys. There is no automatic rotation.
+Checked with Playwright in Chromium and WebKit: 320 to 1920 px without horizontal overflow, every dish by touch and by keyboard, reduced motion and no JavaScript.

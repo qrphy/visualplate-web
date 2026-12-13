@@ -46,14 +46,13 @@ const plans = content.plans.items.map((plan, index) => {
       JSON.stringify(plan.features) !== JSON.stringify(content.plans.items[0].features)) {
     throw new Error("Plan does not match the approved launch offer");
   }
+  const more = plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance;
   return `<article class="plan-card${index === 1 ? " plan-more" : ""}">
-    <h3>${escape(plan.publicName)}</h3>
+    <h3>${escape(plan.publicName)}${index === 1 ? ` <span class="plan-tag">${escape(more)}× the dishes</span>` : ""}</h3>
     <p class="plan-audience">${escape(plan.audience)}</p>
-    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong><span> / month</span></p>
     <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes to discover per month</p>
-    <p class="plan-fit">${escape(plan.description)}</p>
-    <p class="plan-difference">${index === 1 ? `${escape(plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance)}× the dishes of Standard. Same full experience.` : "The full experience, at a lighter price."}</p>
-    <p class="plan-action"><a class="button button-primary" href="{{APP_STORE_URL}}">Get ${escape(plan.publicName)} in the app</a></p>
+    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong> / month</p>
+    <a class="button button-primary" href="{{APP_STORE_URL}}">Get ${escape(plan.publicName)} in the app</a>
   </article>`;
 }).join("\n");
 const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
@@ -62,20 +61,13 @@ const stories = content.stories;
 if (stories.templates.map(({ id }) => id).join(",") !== "terracotta,cozy,instant,diary") {
   throw new Error("Expected the four approved story templates");
 }
-const storySection = `<section class="story-section section wrap" id="share-your-discoveries" aria-labelledby="story-title">
-  <div class="story-copy">
+const storySection = `<section class="story-section section" id="share-your-discoveries" aria-labelledby="story-title">
+  <div class="wrap">
     <h2 id="story-title">${escape(stories.title)}</h2>
     <p class="story-intro">${escape(stories.body)}</p>
-    <ol class="story-steps">${stories.steps.map(step => `<li>${escape(step)}</li>`).join("")}</ol>
-    <figure class="story-crop">
-      <div class="story-crop-phone device"><img src="/screens/story/crop.webp" width="420" height="913" alt="Visual Plate photo editor showing a dish photo with crop and zoom controls" loading="lazy"></div>
-      <figcaption><strong>${escape(stories.cropCaption)}</strong><p>${escape(stories.photoNote)}</p></figcaption>
-    </figure>
   </div>
-  <div class="story-examples">
-    <ul class="story-cards" aria-label="${escape(stories.galleryLabel)}">${stories.templates.map(({ id, label, alt }) => `<li class="story-card" data-story="${escape(id)}"><a href="/screens/story/${escape(id)}-720.webp" aria-label="Open full-size ${escape(label)} story example"><img src="/screens/story/${escape(id)}-360.webp" srcset="/screens/story/${escape(id)}-360.webp 360w, /screens/story/${escape(id)}-720.webp 720w" sizes="(max-width: 600px) 75vw, 240px" width="360" height="640" alt="${escape(alt)}" loading="lazy"><span>${escape(label)}</span></a></li>`).join("")}</ul>
-    <p class="story-preview-note">${escape(stories.previewNote)} <a href="/credits/">Photo credits</a>.</p>
-  </div>
+  <ul class="story-cards" aria-label="${escape(stories.galleryLabel)}" tabindex="0">${stories.templates.map(({ id, label, alt }) => `<li class="story-card"><a href="/screens/story/${escape(id)}-720.webp" aria-label="Open full-size ${escape(label)} story example"><img src="/screens/story/${escape(id)}-720.webp" width="720" height="1280" alt="${escape(alt)}" loading="lazy"><span>${escape(label)}</span></a></li>`).join("")}</ul>
+  <p class="story-preview-note wrap">${escape(stories.previewNote)} <a href="/credits/">Photo credits</a></p>
 </section>`;
 
 const appStoreUrl = new URL(content.appStoreUrl);
@@ -193,7 +185,7 @@ for (const [slug, body] of Object.entries(currentLegalBodies)) {
 const photoCredits = JSON.parse(await readFile(new URL("src/content/photo-credits.json", root), "utf8"));
 const creditBody = `<p>These photos illustrate Visual Plate’s app screens and story templates. They are sample photos, not user submissions. App screens were captured in the simulator; they do not demonstrate a physical camera capture.</p>
   ${photoCredits.map(photo => `<section><h2>${escape(photo.dish)}</h2><p>Photo: ${escape(photo.creator === "Grueslayer" ? "Grueslayer @Wikipedia" : photo.creator)}. <a href="${escape(photo.source)}">Original photograph and source</a> · <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>.</p><p>${escape(photo.usage)}</p><p>Changes by Visual Plate: ${escape(photo.changes)}</p>${photo.license.startsWith("CC BY-SA ") ? `<p>The adapted photograph is available under <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>, with no additional restrictions on that licensed material.</p>` : ""}</section>`).join("\n")}
-  <h2>App and device presentation</h2><p>Visual Plate interface, story graphics and branding are presented separately from the licensed photographs. Photo licenses apply to the photographs and their adaptations; they do not imply the photographers endorse Visual Plate. Device artwork is from Apple Design Resources; Apple does not sponsor or endorse this presentation. The standard iPhone outline is a simplified website illustration.</p>`;
+  <h2>App and device presentation</h2><p>Visual Plate interface, story graphics and branding are presented separately from the licensed photographs. Photo licenses apply to the photographs and their adaptations; they do not imply the photographers endorse Visual Plate. Device artwork is from Apple Design Resources; Apple does not sponsor or endorse this presentation.</p>`;
 routes.push(["credits", "Photo credits", creditBody]);
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
@@ -213,7 +205,7 @@ for (const [slug, title, body] of routes) {
       seoHead({ title: `${pageSeo.title ?? title} | Visual Plate`, description: pageSeo.description, path: `/${slug}/` }),
     )
     .replace(
-      /<main id="main">[\s\S]*?<\/main>/,
+      /<main id="main"[^>]*>[\s\S]*?<\/main>/,
       `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
