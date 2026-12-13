@@ -68,7 +68,11 @@ On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (
 
 ### Website screen captures — 13 December 2026
 
-The Scan, results, dish detail, Library and photo editor images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files and the editor image is 420 × 913. The iPhone Duo image comes from the inner display of an unfolded iPhone Duo simulator, placed in Apple’s device frame. Every iPhone capture is shown inside Apple’s iPhone 18 Pro (Silver) frame: `public/brand/iphone-18-pro-silver.webp` is laid over the capture by the `.device` rules in `src/styles.css`, so captures stay plain screenshots.
+The Scan, results, dish detail and Library images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files. The iPhone Duo image comes from the inner display of an unfolded iPhone Duo simulator, placed in Apple’s device frame. Every iPhone capture is shown inside Apple’s iPhone 18 Pro (Silver) frame: `public/brand/iphone-18-pro-silver.webp` is laid over the capture by the `.device` rules in `src/styles.css`, so captures stay plain screenshots.
+
+### Sections from the December draft — 14 December 2026
+
+The story section and the orange closing section come from commit `441b9e6`; the rest of the page keeps the published layout. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
 
 ### Feature tour — 22 October 2026
 

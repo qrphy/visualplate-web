@@ -1,6 +1,7 @@
 const downloadCard = document.querySelector(".qr-card");
 const footer = document.querySelector(".footer");
 const pageShell = document.querySelector(".page-shell");
+const closing = document.querySelector(".closing");
 const header = document.querySelector(".header");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let pending = false;
@@ -11,9 +12,11 @@ const updateScroll = () => {
     header.classList.toggle("over-footer",
       pageShell.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom);
   if (downloadCard && pageShell) {
+    // The closing section shows its own QR code, so the card leaves before it arrives.
     // A sticky footer intersects the viewport even while the page covers it.
-    const revealed =
-      pageShell.getBoundingClientRect().bottom < window.innerHeight;
+    const revealed = closing
+      ? closing.getBoundingClientRect().top < window.innerHeight - 24
+      : pageShell.getBoundingClientRect().bottom < window.innerHeight;
     downloadCard.classList.toggle("at-footer", revealed);
     downloadCard.inert = revealed;
   }
@@ -154,49 +157,4 @@ if (featureTour) {
     featureTour.classList.add("tour-enhanced");
     selectFeature(0, false);
   }
-}
-
-// Keep full-size links and all examples available when JavaScript is disabled.
-const storyExamples = document.querySelector(".story-examples");
-if (storyExamples) {
-  const cards = [...storyExamples.querySelectorAll(".story-card")];
-  const controls = document.createElement("div");
-  controls.className = "story-choices";
-  controls.setAttribute("role", "group");
-  controls.setAttribute("aria-label", "Choose a story template");
-  const buttons = cards.map((card, index) => {
-    card.id = `story-example-${card.dataset.story}`;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = card.querySelector("span").textContent;
-    button.setAttribute("aria-controls", card.id);
-    button.addEventListener("click", () => selectStory(index));
-    controls.append(button);
-    return button;
-  });
-  function selectStory(index) {
-    cards.forEach((card, position) => {
-      const active = position === index;
-      card.classList.toggle("is-selected", active);
-      card.inert = !active;
-      card.setAttribute("aria-hidden", String(!active));
-      buttons[position].setAttribute("aria-pressed", String(active));
-    });
-  }
-  controls.addEventListener("keydown", (event) => {
-    const index = buttons.indexOf(event.target);
-    if (index < 0) return;
-    let next;
-    if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
-    else if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = buttons.length - 1;
-    else return;
-    event.preventDefault();
-    selectStory(next);
-    buttons[next].focus();
-  });
-  storyExamples.querySelector(".story-cards").after(controls);
-  storyExamples.classList.add("story-enhanced");
-  selectStory(0);
 }
