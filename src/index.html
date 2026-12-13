@@ -84,43 +84,34 @@
             Keep your favorites</span
           >
         </div>
-        <section class="feature-tour section wrap" id="how-it-works" aria-labelledby="how-title">
-          <div class="section-heading"><h2 id="how-title">From menu to meal,<br>before you order.</h2><p>A little curiosity. A much clearer choice.</p></div>
-          <div class="tour-layout">
-            <figure class="tour-preview" aria-label="Visual Plate app preview">
-              <div class="tour-device device" id="tour-screen"><div class="tour-screens"><img src="/screens/scan-current.webp" width="1206" height="2622" alt="Scan screen with camera and photo upload actions" loading="lazy" draggable="false"></div></div>
-              <div class="tour-pagination" role="group" aria-label="Choose an app screen">
-                <button type="button" class="tour-dot" data-index="0" aria-label="Scan the menu" aria-pressed="true" aria-controls="tour-screen"><span aria-hidden="true"></span></button>
-                <button type="button" class="tour-dot" data-index="1" aria-label="See the dishes" aria-pressed="false" aria-controls="tour-screen"><span aria-hidden="true"></span></button>
-                <button type="button" class="tour-dot" data-index="2" aria-label="Understand your order" aria-pressed="false" aria-controls="tour-screen"><span aria-hidden="true"></span></button>
-                <button type="button" class="tour-dot" data-index="3" aria-label="Keep your discoveries" aria-pressed="false" aria-controls="tour-screen"><span aria-hidden="true"></span></button>
-              </div>
-              <figcaption id="tour-caption" aria-live="polite">Scan the menu</figcaption>
-            </figure>
-            <div class="tour-features" aria-label="Explore Visual Plate features">
-              <article class="tour-feature is-active" data-screen="/screens/scan-current.webp" data-alt="Scan screen with camera and photo upload actions">
-                <button class="tour-select" type="button" aria-pressed="true" aria-controls="tour-screen"><span>Scan the menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-                <h3 class="tour-mobile-title">Scan the menu</h3><p>Take a menu photo or choose one from your gallery. Your next discovery starts with a menu.</p>
-                <div class="tour-mobile-device device"><img src="/screens/scan-current.webp" width="1206" height="2622" alt="Scan screen with camera and photo upload actions" loading="lazy"></div>
-              </article>
-              <article class="tour-feature" data-screen="/screens/results-current.webp" data-alt="Menu results listing five Mexican dishes with their photos">
-                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>See the dishes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-                <h3 class="tour-mobile-title">See the dishes</h3><p>Explore dish images and short descriptions before you decide what to order.</p>
-                <div class="tour-mobile-device device"><img src="/screens/results-current.webp" width="1206" height="2622" alt="Menu results listing five Mexican dishes with their photos" loading="lazy"></div>
-              </article>
-              <article class="tour-feature" data-screen="/screens/detail-current.webp" data-alt="Tacos al pastor detail with its photo, description and typical ingredients">
-                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>Understand your order</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-                <h3 class="tour-mobile-title">Understand your order</h3><p>Get to know typical ingredients, origins and flavours. Confirm restaurant-specific ingredients and allergens with staff.</p>
-                <div class="tour-mobile-device device"><img src="/screens/detail-current.webp" width="1206" height="2622" alt="Tacos al pastor detail with its photo, description and typical ingredients" loading="lazy"></div>
-              </article>
-              <article class="tour-feature" data-screen="/screens/library-current.webp" data-alt="Saved Library listing five Mexican dishes with their photos">
-                <button class="tour-select" type="button" aria-pressed="false" aria-controls="tour-screen"><span>Keep your discoveries</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-                <h3 class="tour-mobile-title">Keep your discoveries</h3><p>Save favourites and revisit the dish results you have already opened in your Library.</p>
-                <div class="tour-mobile-device device"><img src="/screens/library-current.webp" width="1206" height="2622" alt="Saved Library listing five Mexican dishes with their photos" loading="lazy"></div>
-              </article>
-            </div>
-          </div>
-          <div class="tour-every-screen" aria-labelledby="every-screen-title">
+        <section class="section" id="how-it-works" aria-labelledby="how-title">
+          <h2 class="wrap shots-title" id="how-title">From menu to meal.</h2>
+          <ul class="shots wrap" aria-label="Four steps in the app" tabindex="0">
+            <li class="shot shot-scan">
+              <h3>Scan a menu <br />you can’t read</h3>
+              <div class="shot-phone device"><img src="/screens/scan-camera.webp" width="804" height="1748" loading="lazy" alt="Scan screen with a Spanish menu inside the camera frame" /></div>
+            </li>
+            <li class="shot shot-results">
+              <h3>See the dishes <br />before you order</h3>
+              <img class="cutout cutout-chilaquiles" src="/cutouts/chilaquiles.webp" width="360" height="346" loading="lazy" alt="" />
+              <div class="shot-phone device"><img src="/screens/results-current.webp" width="1206" height="2622" loading="lazy" alt="Menu results listing five Mexican dishes with their photos" /></div>
+              <img class="cutout cutout-guacamole" src="/cutouts/guacamole.webp" width="360" height="226" loading="lazy" alt="" />
+              <img class="cutout cutout-quesadilla" src="/cutouts/quesadilla.webp" width="360" height="299" loading="lazy" alt="" />
+              <img class="cutout cutout-salsa" src="/cutouts/salsa.webp" width="360" height="303" loading="lazy" alt="" />
+            </li>
+            <li class="shot shot-detail">
+              <h3>Know what’s <br />in your dish</h3>
+              <div class="shot-phone device"><img src="/screens/detail-chilaquiles.webp" width="804" height="1748" loading="lazy" alt="Chilaquiles detail with its photo, description and typical ingredients" /></div>
+              <div class="shot-card" aria-hidden="true"><strong>Typical ingredients</strong><span>corn tortillas, red or green salsa, oil, crema, fresh cheese, onion</span></div>
+            </li>
+            <li class="shot shot-library">
+              <h3>Keep the dishes <br />you discover</h3>
+              <div class="shot-phone device"><img src="/screens/library-current.webp" width="1206" height="2622" loading="lazy" alt="Saved Library listing five Mexican dishes with their photos" /></div>
+              <img class="shot-row" src="/cutouts/saved-row.webp" width="858" height="224" loading="lazy" alt="" />
+            </li>
+          </ul>
+          <p class="shots-note wrap">Confirm restaurant-specific ingredients and allergens with staff.</p>
+          <div class="tour-every-screen wrap" aria-labelledby="every-screen-title">
             <div><h3 id="every-screen-title">Made for every screen.</h3><p>Enjoy Visual Plate on iPhone and the expanded iPhone Duo display.</p></div>
             <figure><img class="duo-wide" src="/screens/duo/open-detail.webp" width="1400" height="1017" loading="lazy" alt="Tacos al pastor detail on the expanded iPhone Duo display, shown inside its device frame"><span class="duo-phone device"><img src="/screens/detail-current.webp" width="1206" height="2622" loading="lazy" alt="Visual Plate dish detail on a standard iPhone screen"></span></figure>
           </div>

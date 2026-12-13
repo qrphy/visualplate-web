@@ -74,10 +74,6 @@ The Scan, results, dish detail and Library images show the 1.0.3 design. They we
 
 The story, questions and orange closing sections come from commit `441b9e6`; the rest of the page keeps the published layout. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
 
-### Feature tour — 22 October 2026
+### Four steps — 14 December 2026
 
-The four-screen tour uses current Scan, menu results, dish detail and saved Library views. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile uses the same single screen with four selection dots and the selected description. JavaScript-disabled pages retain all four screens alongside their descriptions. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
-
-Validation: `npm run check`, `npm run build`, and Playwright at 320, 390, 768 and 1440 px; no horizontal overflow, all four desktop selections, keyboard activation, mobile screen visibility and no-JavaScript fallback verified. Existing immutable legal hashes pass the build gate.
-
-The tour pagination works on desktop and mobile, shares selection with desktop feature cards and supports Left/Right, Home and End keys. There is no automatic rotation.
+“From menu to meal” shows four steps in one row, laid out like the App Store pictures. Each `.shot` is a size container and everything inside it uses `cqw`, so a step scales like a picture. Up to 960 px the row scrolls sideways. There is no script; the section works without JavaScript.
