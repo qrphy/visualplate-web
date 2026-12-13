@@ -7,6 +7,9 @@ let pending = false;
 
 const updateScroll = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 32);
+  if (header && pageShell)
+    header.classList.toggle("over-footer",
+      pageShell.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom);
   if (downloadCard && pageShell) {
     // A sticky footer intersects the viewport even while the page covers it.
     const revealed =
