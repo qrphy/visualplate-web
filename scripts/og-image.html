@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Source of public/brand/og-image.png, the 1200 x 630 picture shown when a link to the site is shared.
+  Not part of the site build. Render it on a Mac (it uses the system font), from the repository root:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --allow-file-access-from-files \
+    --window-size=1200,630 --screenshot=public/brand/og-image.png "file://$PWD/scripts/og-image.html"
+-->
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Visual Plate share image</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      position: relative;
+      background: #fdeeea;
+      color: #1c1c1e;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .copy {
+      position: absolute;
+      left: 76px;
+      top: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 84px;
+      border-radius: 22px;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 92px;
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    p {
+      margin-top: 30px;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #5a5a5f;
+    }
+    /* The phone runs off the bottom edge so the dish photos stay readable in a small preview. */
+    .phone {
+      position: absolute;
+      left: 694px;
+      top: 56px;
+      width: 436px;
+      border: 8px solid #1c1c1e;
+      border-radius: 70px;
+      overflow: hidden;
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+    }
+  </style>
+  <body>
+    <div class="copy">
+      <div class="brand"><img src="../public/brand/app-icon.png" alt="" />Visual Plate</div>
+      <h1>See what’s<br />on the menu.</h1>
+      <p>Menu scanner for iPhone</p>
+    </div>
+    <div class="phone"><img src="../public/screens/results-current.webp" alt="" /></div>
+  </body>
+</html>

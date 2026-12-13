@@ -46,6 +46,7 @@ Open http://127.0.0.1:4321 . Build output is written to `dist/`.
 | `public/screens/` | App screen capture |
 | `src/review/` | Earlier SVG design compositions |
 | `scripts/build.mjs` | Static site build and content validation |
+| `scripts/og-image.html` | Source of the share image `public/brand/og-image.png`; the render command is in the file |
 
 Routes: `/`, `/support`, `/terms`, `/privacy`, `/analytics`, `/photo-improvement`.
 
