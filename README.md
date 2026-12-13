@@ -72,7 +72,7 @@ The Scan, results, dish detail and Library images show the 1.0.3 design. They we
 
 ### Sections from the December draft — 14 December 2026
 
-The story section and the orange closing section come from commit `441b9e6`; the rest of the page keeps the published layout. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
+The story, questions and orange closing sections come from commit `441b9e6`; the rest of the page keeps the published layout. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
 
 ### Feature tour — 22 October 2026
 
