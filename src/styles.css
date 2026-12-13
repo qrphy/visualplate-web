@@ -1258,17 +1258,14 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
  .plan-price {margin-top:14px;text-align:left;}
 }
 
-.tour-every-screen {display:grid;grid-template-columns:.7fr 1.3fr;align-items:center;gap:40px;margin-top:56px;padding:32px;background:var(--page);border-radius:24px;}
-.tour-every-screen h3 {font:700 28px/1.2 var(--font);margin:0 0 16px;}
+.tour-every-screen {display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);align-items:center;gap:40px;margin-top:56px;padding:32px;background:var(--page);border-radius:24px;}
+.tour-every-screen h3 {font:700 28px/1.2 var(--font);margin:0 0 16px;text-wrap:balance;}
 .tour-every-screen p {color:var(--muted);margin:0;}
 .tour-every-screen figure {margin:0;min-width:0;}
 .tour-every-screen .duo-wide {display:block;width:100%;height:auto;}
 @media(max-width:1000px){
- .tour-every-screen {grid-template-columns:1fr;gap:24px;padding:24px;}
+ .tour-every-screen {grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;}
 }
-
-.tour-every-screen figure {position:relative;padding:0 8% 2% 0;}
-.tour-every-screen .duo-phone {position:absolute;right:0;bottom:0;width:21.6%;}
 
 /* Keep legal retention tables readable on narrow screens. */
 .legal-main table {
