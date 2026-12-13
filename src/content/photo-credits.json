@@ -5,9 +5,9 @@
     "creator": "William Neuheisel",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "usage": "Terracotta, Cozy, Instant and Diary examples; photo editor; iPhone detail, results and Library screenshots.",
+    "usage": "Terracotta, Cozy, Instant and Diary examples; photo editor; iPhone detail, results and Library screenshots. App Store header and images.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
-    "checkedOn": "2026-11-03"
+    "checkedOn": "2026-12-13"
   },
   {
     "dish": "Enchiladas verdes",
@@ -25,9 +25,39 @@
     "creator": "Grueslayer",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "usage": "Diary example; iPhone results and Library screenshots.",
+    "usage": "Diary example; iPhone results and Library screenshots. App Store header and images, including a cut-out of the plate.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out with a white outline for the App Store.",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "dish": "Guacamole",
+    "source": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1271.jpg",
+    "creator": "Nikodem Nijaki",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "usage": "App Store header and images, including a cut-out of the bowl.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out with a white outline for the App Store.",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "dish": "Birria",
+    "source": "https://commons.wikimedia.org/wiki/File:Plato_de_birria.jpg",
+    "creator": "Equipo 9mkt",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "usage": "App Store images; the limes and salsa in the App Store header and images are cut out of this photo.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out with a white outline for the App Store.",
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "dish": "Tacos de pescado",
+    "source": "https://commons.wikimedia.org/wiki/File:Tacos_de_Pescado.jpg",
+    "creator": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store images.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
-    "checkedOn": "2026-11-03"
+    "checkedOn": "2026-12-13"
   },
   {
     "dish": "Okonomiyaki",
