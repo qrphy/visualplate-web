@@ -28,7 +28,7 @@ Dish information and images are for discovery. Confirm ingredients, allergens an
 
 ## Local development
 
-Requires Node.js 22+ and Python 3. Run `npm ci` to install the pinned dependencies. Fonts and the analytics SDK module are served locally; Vercel supplies the measurement endpoint and optional build-time configuration.
+Requires Node.js 22+ and Python 3. Run `npm ci` to install the pinned dependencies. Text uses the visitor’s system font, and the analytics SDK module is served locally; Vercel supplies the measurement endpoint and optional build-time configuration.
 
 ```sh
 npm run check
@@ -42,7 +42,7 @@ Open http://127.0.0.1:4321 . Build output is written to `dist/`.
 | --- | --- |
 | `src/content/landing.json` | English copy, FAQ and product content |
 | `src/index.html`, `src/styles.css`, `src/site.js` | Responsive landing page |
-| `public/brand/` | App icon, character artwork and bundled fonts |
+| `public/brand/` | App icon and character artwork |
 | `public/screens/` | App screen capture |
 | `src/review/` | Earlier SVG design compositions |
 | `scripts/build.mjs` | Static site build and content validation |
@@ -51,9 +51,9 @@ Routes: `/`, `/support`, `/terms`, `/privacy`, `/analytics`, `/photo-improvement
 
 ## Publication status
 
-The App Store link and App Store Connect configuration/purchase verification are pending. The approved US launch offer is reflected on the site. Legal routes display an explicit unpublished notice until final policies are approved. The build currently blocks search-engine indexing. App screenshots and illustrative scanning animation do not make AI requests from the website.
+The App Store link and App Store Connect configuration/purchase verification are pending. The approved US launch offer is reflected on the site. Legal routes display an explicit unpublished notice until final policies are approved. The build currently blocks search-engine indexing. App screenshots do not make AI requests from the website.
 
-Brand assets come from Visual Plate’s app resources. Bundling these assets does not grant permission to reuse the Visual Plate name or artwork. Font license verification remains a release requirement.
+Brand assets come from Visual Plate’s app resources. Bundling these assets does not grant permission to reuse the Visual Plate name or artwork.
 
 ## Support
 
@@ -65,13 +65,13 @@ Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes p
 
 On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (21 October, 22 October, Google sign-in and email-authentication revisions) redirect to the corresponding current policy pages, which display the domain support address. `vercel.json` limits these redirects to the custom domain: the original `visual-plate.vercel.app/legal/...` URLs used in consent records continue to serve their pinned document bytes.
 
-### Website screen capture — 22 October 2026
+### Website screen captures — 13 December 2026
 
-The Scan image was captured from the installed iPhone 18 Pro simulator app, build 2392, using the current MVP shell. It includes the native floating Scan / Library / Profile tab bar. `scan-current.webp` is a lossless 1206 × 2622 export; `scan.png` is the matching source capture. The website scan overlay is aligned to this capture.
+The Scan, results, dish detail, Library and photo editor images show the 1.0.3 design. They were captured from the app on an iPhone 18 Pro simulator, with the dishes and photos of the sample menu bundled in the app; `src/content/photo-credits.json` lists every photo. The phone images are 1206 × 2622 WebP files and the editor image is 420 × 913.
 
 ### Feature tour — 22 October 2026
 
-The four-screen tour uses current Scan, menu results, dish detail and saved Library views. The latter three were exported from the existing `vp-store-capture-final.xcresult` app capture run (attachments `08-menu-results`, `03-tacos-detail`, `02-library-saved`), preserving actual catalog photos and UI. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile uses the same single screen with four selection dots and the selected description. JavaScript-disabled pages retain all four screens alongside their descriptions. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
+The four-screen tour uses current Scan, menu results, dish detail and saved Library views. Desktop screen selection uses ordinary keyboard-accessible buttons; mobile uses the same single screen with four selection dots and the selected description. JavaScript-disabled pages retain all four screens alongside their descriptions. There is no automatic rotation or API call. New feature captures are optimized WebP files in `public/screens/`.
 
 Validation: `npm run check`, `npm run build`, and Playwright at 320, 390, 768 and 1440 px; no horizontal overflow, all four desktop selections, keyboard activation, mobile screen visibility and no-JavaScript fallback verified. Existing immutable legal hashes pass the build gate.
 
