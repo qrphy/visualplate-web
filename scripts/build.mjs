@@ -124,7 +124,7 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL("public/", root), out, { recursive: true });
 // Contact-only revision: preserve the exact document shown during consent.
-for (const version of ["2026-10-24-domain", "2026-12-04-analytics"]) {
+for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics"]) {
   const hashes = JSON.parse(await readFile(new URL(`src/legal/${version}/sha256.json`, root), "utf8"));
   for (const [slug, expectedHash] of Object.entries(hashes)) {
     const bytes = await readFile(new URL(`public/legal/${version}/${slug}/index.html`, root));
@@ -151,9 +151,13 @@ const legalVersion = "2026-10-21";
 const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
-const currentLegalVersion = "2026-12-03";
-const currentLegalSlugs = ["terms", "privacy", "photo-improvement", "terms-privacy"];
-const currentLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${currentLegalVersion}/sha256.json`, root), "utf8"));
+// Each current document keeps its own version; only a changed text gets a new one.
+const currentLegalVersions = { terms: "2026-12-15", privacy: "2026-12-03", "photo-improvement": "2026-12-03", "terms-privacy": "2026-12-15" };
+const currentLegalSlugs = Object.keys(currentLegalVersions);
+const currentLegalHashes = {};
+for (const [slug, version] of Object.entries(currentLegalVersions)) {
+  currentLegalHashes[`legal/${version}/${slug}`] = JSON.parse(await readFile(new URL(`src/legal/${version}/sha256.json`, root), "utf8"))[slug];
+}
 const legalTitles = { terms: "Terms of Use", privacy: "Privacy Policy", analytics: "Analytics Notice", "photo-improvement": "Photo Improvement Notice", "ai-processing": "AI Processing Notice" };
 const accountRequirement = "A Visual Plate account is required to purchase, restore and use a subscription.";
 const routes = [["support", "How can we help?", `${support}<p>${accountRequirement} Your Apple Account handles payment; it does not replace your Visual Plate account.</p>`]];
@@ -171,14 +175,15 @@ for (const [slug, body] of Object.entries({ ...legalBodies, "terms-privacy": com
 }
 const currentLegalBodies = {};
 for (const slug of currentLegalSlugs.filter(slug => slug !== "terms-privacy")) {
-  const markdown = await readFile(new URL(`src/legal/${currentLegalVersion}/${slug}.md`, root), "utf8");
-  if (!markdown.includes(`Version: ${currentLegalVersion}. Effective upon publication;`) || /release-candidate|\[BEFORE PUBLICATION\]|DRAFT|<!--/.test(markdown)) throw new Error(`Unreleased current legal document: ${slug}`);
+  const version = currentLegalVersions[slug];
+  const markdown = await readFile(new URL(`src/legal/${version}/${slug}.md`, root), "utf8");
+  if (!markdown.includes(`Version: ${version}. Effective upon publication;`) || /release-candidate|\[BEFORE PUBLICATION\]|DRAFT|<!--/.test(markdown)) throw new Error(`Unreleased current legal document: ${slug}`);
   currentLegalBodies[slug] = marked.parse(markdown.replace(/^# .*\n/, ""));
 }
 currentLegalBodies["terms-privacy"] = combinedLegalBody(currentLegalBodies);
 for (const [slug, body] of Object.entries(currentLegalBodies)) {
   const title = legalTitles[slug] ?? "Terms of Use and Privacy Policy";
-  routes.push([slug, title, body], [`legal/${currentLegalVersion}/${slug}`, title, body]);
+  routes.push([slug, title, body], [`legal/${currentLegalVersions[slug]}/${slug}`, title, body]);
 }
 const photoCredits = JSON.parse(await readFile(new URL("src/content/photo-credits.json", root), "utf8"));
 const creditBody = `<p>These photos illustrate Visual Plate’s app screens and story templates. They are sample photos, not user submissions. App screens were captured in the simulator; they do not demonstrate a physical camera capture.</p>
@@ -204,11 +209,11 @@ for (const [slug, title, body] of routes) {
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email)}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email).replace(/\/legal\/2026-12-(?:03|15)\/(terms|privacy|photo-improvement)\//g, "/$1/")}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;
-  if (slug.startsWith("legal/") && createHash("sha256").update(immutablePage).digest("hex") !== (slug.startsWith(`legal/${currentLegalVersion}/`) ? currentLegalHashes : slug.startsWith(`legal/${privacyVersion}/`) ? privacyHashes : pinnedLegalHashes)[slug.split("/").at(-1)]) throw new Error(`Immutable consent content changed: ${slug}; publish a new version instead`);
+  if (slug.startsWith("legal/") && createHash("sha256").update(immutablePage).digest("hex") !== (currentLegalHashes[slug] ?? (slug.startsWith(`legal/${privacyVersion}/`) ? privacyHashes : pinnedLegalHashes)[slug.split("/").at(-1)])) throw new Error(`Immutable consent content changed: ${slug}; publish a new version instead`);
   await mkdir(new URL(`${slug}/`, out), { recursive: true });
   await writeFile(
     new URL(`${slug}/index.html`, out),
