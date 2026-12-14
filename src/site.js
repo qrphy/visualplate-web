@@ -74,6 +74,13 @@ if (footer) {
 updateFooter();
 updateScroll();
 
+// Phones cannot scan the QR code on their own screen, so download links open the App Store there.
+// The width matches the one below which the styles hide that code.
+const storeLink = document.querySelector(".qr-link");
+if (storeLink && window.matchMedia("(max-width: 1000px) and (pointer: coarse)").matches) {
+  for (const link of document.querySelectorAll('a[href$="#download"]')) link.href = storeLink.href;
+}
+
 const mobileMenu = document.querySelector(".mobile-menu");
 const closeMenu = () => {
   if (mobileMenu) mobileMenu.open = false;

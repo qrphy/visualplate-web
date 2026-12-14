@@ -72,7 +72,7 @@ The Scan, results, dish detail and Library images show the 1.0.3 design. They we
 
 ### Sections from the December draft — 14 December 2026
 
-The story, questions and orange closing sections come from commit `441b9e6`; the rest of the page keeps the published layout. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
+The story, questions and orange closing sections come from commit `441b9e6`; the rest of the page keeps the published layout. On phones, `site.js` points the `#download` links straight at the App Store; elsewhere they scroll to the closing section and its QR code. The fixed download card hides once the closing section, which has its own QR code, enters the window. Check layout changes in Safari itself: Playwright’s WebKit has missed a Safari-only fault. Avoid CSS `filter` on pictures; it drew a black square in WebKit.
 
 ### Four steps — 14 December 2026
 
