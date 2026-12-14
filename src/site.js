@@ -1,6 +1,7 @@
 const downloadCard = document.querySelector(".qr-card");
 const footer = document.querySelector(".footer");
 const pageShell = document.querySelector(".page-shell");
+const hero = document.querySelector(".hero");
 const closing = document.querySelector(".closing");
 const header = document.querySelector(".header");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,9 +9,18 @@ let pending = false;
 
 const updateScroll = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 32);
-  if (header && pageShell)
-    header.classList.toggle("over-footer",
-      pageShell.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom);
+  if (header && pageShell) {
+    const root = document.documentElement;
+    const overFooter =
+      pageShell.getBoundingClientRect().bottom < header.getBoundingClientRect().bottom;
+    const atEnd = window.scrollY > 32 &&
+      window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    header.classList.toggle("over-footer", overFooter);
+    // Pulling past the end of the page shows this colour below the footer.
+    root.classList.toggle("at-footer", overFooter || atEnd);
+    root.classList.toggle("on-white",
+      !(hero?.getBoundingClientRect().bottom > 0 || closing?.getBoundingClientRect().top <= 0));
+  }
   if (downloadCard && pageShell) {
     // The closing section shows its own QR code, so the card leaves before it arrives.
     // A sticky footer intersects the viewport even while the page covers it.

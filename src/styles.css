@@ -19,13 +19,25 @@
 * {
   box-sizing: border-box;
 }
+/*
+  iPhone Safari fills the area behind the clock with the page's background colour, so that colour
+  follows what is under the clock: an orange section, the white page or the dark footer.
+*/
 html {
+  background: #fff;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
+html:has(.hero):not(.on-white, .at-footer) {
+  background: var(--accent);
+}
+html.at-footer {
+  background: var(--footer);
+}
 body {
   margin: 0;
-  background: var(--footer);
+  /* The footer's dark ground. A gradient, because Safari would read a plain colour instead of html's. */
+  background: linear-gradient(var(--footer), var(--footer));
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;
