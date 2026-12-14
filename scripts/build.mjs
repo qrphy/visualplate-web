@@ -34,7 +34,7 @@ const faq = content.faq
   )
   .join("\n");
 const expectedPlans = [
-  { name: "Standard", price: 4.99, quota: 100 },
+  { name: "Standard", price: 6.99, quota: 100 },
   { name: "Plus", price: 9.99, quota: 300 },
 ];
 if (content.plans.items.length !== expectedPlans.length) throw new Error("Expected two launch plans");
