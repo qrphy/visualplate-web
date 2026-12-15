@@ -34,23 +34,31 @@ const faq = content.faq
   )
   .join("\n");
 const expectedPlans = [
-  { name: "Standard", price: 6.99, quota: 100 },
-  { name: "Plus", price: 9.99, quota: 300 },
+  { name: "Standard", price: 6.99, quota: 100, period: "month" },
+  { name: "Standard Yearly", price: 29.99, quota: 100, period: "year" },
+  { name: "Plus", price: 9.99, quota: 300, period: "month" },
 ];
-if (content.plans.items.length !== expectedPlans.length) throw new Error("Expected two launch plans");
+if (content.plans.items.length !== expectedPlans.length) throw new Error("Expected three launch plans");
+const standardPlan = content.plans.items[0];
 const plans = content.plans.items.map((plan, index) => {
   const expected = expectedPlans[index];
   if (plan.publicName !== expected.name || plan.price !== expected.price ||
       plan.monthlyDishAllowance !== expected.quota || plan.currency !== "USD" ||
-      plan.billingPeriod !== "month" || plan.detailEntitlements !== "basic" ||
-      JSON.stringify(plan.features) !== JSON.stringify(content.plans.items[0].features)) {
+      plan.billingPeriod !== expected.period || plan.detailEntitlements !== "basic" ||
+      JSON.stringify(plan.features) !== JSON.stringify(standardPlan.features)) {
     throw new Error("Plan does not match the approved launch offer");
   }
-  return `<article class="plan-card">
-    <h3>${escape(plan.publicName)}${index === 1 ? ` <span class="plan-tag">${escape(plan.monthlyDishAllowance / content.plans.items[0].monthlyDishAllowance)}× the dishes</span>` : ""}</h3>
+  // Like the app: the yearly plan names its saving on twelve Standard months, Plus its extra dishes.
+  const isYearly = plan.billingPeriod === "year";
+  const tag = isYearly
+    ? `Save ${Math.floor((1 - plan.price / (standardPlan.price * 12)) * 100)}%`
+    : plan.monthlyDishAllowance > standardPlan.monthlyDishAllowance
+      ? `${plan.monthlyDishAllowance / standardPlan.monthlyDishAllowance}× the dishes` : "";
+  return `<article class="plan-card${isYearly ? " plan-card-featured" : ""}">
+    <h3>${escape(plan.publicName)}${tag ? ` <span class="plan-tag">${escape(tag)}</span>` : ""}</h3>
     <p class="plan-audience">${escape(plan.audience)}</p>
     <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes per month</p>
-    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong> / month</p>
+    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong> / ${escape(plan.billingPeriod)}</p>
   </article>`;
 }).join("\n");
 const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;

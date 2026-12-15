@@ -70,6 +70,22 @@
         "audience": "For a few new favorites."
       },
       {
+        "id": "entry-yearly",
+        "publicName": "Standard Yearly",
+        "price": 29.99,
+        "monthlyDishAllowance": 100,
+        "detailEntitlements": "basic",
+        "currency": "USD",
+        "billingPeriod": "year",
+        "features": [
+          "See dish photos and understand what’s on the menu",
+          "Explore typical ingredients, origins and available nutrition notes",
+          "Save favorites and reopen them in your Library at no extra cost",
+          "Make it yours with all profile characters and app icons"
+        ],
+        "audience": "Standard for a whole year, paid once."
+      },
+      {
         "id": "higher",
         "publicName": "Plus",
         "price": 9.99,
@@ -88,11 +104,12 @@
     ],
     "premiumCharacterPlanMapping": [
       "entry",
+      "entry-yearly",
       "higher"
     ],
     "countNote": "Each dish from a new scan counts, not each menu photo.",
-    "releaseNote": "Plans need a Visual Plate account and renew monthly until canceled. Unused dishes don’t roll over. These are US App Store prices; the app shows your local price before you buy.",
-    "sharedTitle": "Both plans include"
+    "releaseNote": "Plans need a Visual Plate account and renew monthly or yearly until canceled. With Standard Yearly, your 100 dishes renew every month. Unused dishes don’t roll over. These are US App Store prices; the app shows your local price before you buy.",
+    "sharedTitle": "Every plan includes"
   },
   "faq": [
     {
@@ -112,8 +129,8 @@
       "a": "Monthly allowances reset with the subscription period. Unused allowance does not roll over."
     },
     {
-      "q": "How do Standard and Plus differ?",
-      "a": "Both plans include the same features. Standard includes 100 dish results for US$6.99 per month; Plus includes 300 for US$9.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
+      "q": "How do the plans differ?",
+      "a": "All plans include the same features. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$29.99 per year, billed once. Plus includes 300 dish results for US$9.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
     },
     {
       "q": "Can I revisit results after my subscription ends?",
