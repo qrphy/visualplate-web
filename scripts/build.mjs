@@ -53,12 +53,13 @@ const plans = content.plans.items.map((plan, index) => {
   const tag = isYearly
     ? `Save ${Math.floor((1 - plan.price / (standardPlan.price * 12)) * 100)}%`
     : plan.monthlyDishAllowance > standardPlan.monthlyDishAllowance
-      ? `${plan.monthlyDishAllowance / standardPlan.monthlyDishAllowance}× the dishes` : "";
-  return `<article class="plan-card${isYearly ? " plan-card-featured" : ""}">
-    <h3>${escape(plan.publicName)}${tag ? ` <span class="plan-tag">${escape(tag)}</span>` : ""}</h3>
-    <p class="plan-audience">${escape(plan.audience)}</p>
-    <p class="plan-allowance"><strong>${escape(plan.monthlyDishAllowance)}</strong> dishes per month</p>
-    <p class="plan-price"><strong>US$${escape(plan.price.toFixed(2))}</strong> / ${escape(plan.billingPeriod)}</p>
+      ? `${plan.monthlyDishAllowance / standardPlan.monthlyDishAllowance}× dishes` : "";
+  // Side by side like the app's plans: the tab on top, the name, the price and its period, then the dishes.
+  return `<article class="plan-card${isYearly ? " plan-card-featured" : ""}${tag ? "" : " plan-card-plain"}">
+    ${tag ? `<p class="plan-tag">${escape(tag)}</p>` : ""}
+    <h3>${escape(isYearly ? "Yearly" : plan.publicName)}</h3>
+    <p class="plan-price"><strong>$${escape(plan.price.toFixed(2))}</strong> <span>/ ${escape(plan.billingPeriod)}</span></p>
+    <p class="plan-allowance">${escape(plan.monthlyDishAllowance)} dishes a month</p>
   </article>`;
 }).join("\n");
 const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
