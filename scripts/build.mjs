@@ -35,8 +35,8 @@ const faq = content.faq
   .join("\n");
 const expectedPlans = [
   { name: "Standard", price: 6.99, quota: 100, period: "month" },
-  { name: "Standard Yearly", price: 29.99, quota: 100, period: "year" },
-  { name: "Plus", price: 9.99, quota: 300, period: "month" },
+  { name: "Standard Yearly", price: 39.99, quota: 100, period: "year" },
+  { name: "Plus", price: 14.99, quota: 300, period: "month" },
 ];
 if (content.plans.items.length !== expectedPlans.length) throw new Error("Expected three launch plans");
 const standardPlan = content.plans.items[0];

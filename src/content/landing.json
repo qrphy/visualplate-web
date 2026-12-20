@@ -72,7 +72,7 @@
       {
         "id": "entry-yearly",
         "publicName": "Standard Yearly",
-        "price": 29.99,
+        "price": 39.99,
         "monthlyDishAllowance": 100,
         "detailEntitlements": "basic",
         "currency": "USD",
@@ -88,7 +88,7 @@
       {
         "id": "higher",
         "publicName": "Plus",
-        "price": 9.99,
+        "price": 14.99,
         "monthlyDishAllowance": 300,
         "detailEntitlements": "basic",
         "currency": "USD",
@@ -130,7 +130,7 @@
     },
     {
       "q": "How do the plans differ?",
-      "a": "All plans include the same features. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$29.99 per year, billed once. Plus includes 300 dish results for US$9.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
+      "a": "All plans include the same features. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$39.99 per year, billed once. Plus includes 300 dish results for US$14.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
     },
     {
       "q": "Can I revisit results after my subscription ends?",
