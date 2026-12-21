@@ -62,7 +62,7 @@ General enquiries and app support: [hello@visualplate.app](mailto:hello@visualpl
 
 ### Legal documents
 
-Published policy sources are in `src/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: support@visualplate.app.
+Published policy sources are in `src/legal/`. Each current document has its own version folder; a changed text gets a new folder, and the page it replaces is kept byte for byte in `public/legal/`. Versioned HTML and pinned hashes preserve the documents linked to consent records. Local review drafts are excluded from production builds. Support: support@visualplate.app.
 
 On `visualplate.app` and `www.visualplate.app`, all published dated legal URLs (21 October, 22 October, Google sign-in and email-authentication revisions) redirect to the corresponding current policy pages, which display the domain support address. `vercel.json` limits these redirects to the custom domain: the original `visual-plate.vercel.app/legal/...` URLs used in consent records continue to serve their pinned document bytes.
 

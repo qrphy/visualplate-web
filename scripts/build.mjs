@@ -133,7 +133,7 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL("public/", root), out, { recursive: true });
 // Contact-only revision: preserve the exact document shown during consent.
-for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics"]) {
+for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics", "2026-12-15"]) {
   const hashes = JSON.parse(await readFile(new URL(`src/legal/${version}/sha256.json`, root), "utf8"));
   for (const [slug, expectedHash] of Object.entries(hashes)) {
     const bytes = await readFile(new URL(`public/legal/${version}/${slug}/index.html`, root));
@@ -161,7 +161,7 @@ const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
 // Each current document keeps its own version; only a changed text gets a new one.
-const currentLegalVersions = { terms: "2026-12-15", privacy: "2026-12-03", "photo-improvement": "2026-12-03", "terms-privacy": "2026-12-15" };
+const currentLegalVersions = { terms: "2026-12-15", privacy: "2026-12-20", "photo-improvement": "2026-12-03", "ai-processing": "2026-12-20", "terms-privacy": "2026-12-20" };
 const currentLegalSlugs = Object.keys(currentLegalVersions);
 const currentLegalHashes = {};
 for (const [slug, version] of Object.entries(currentLegalVersions)) {
@@ -189,7 +189,9 @@ for (const slug of currentLegalSlugs.filter(slug => slug !== "terms-privacy")) {
   if (!markdown.includes(`Version: ${version}. Effective upon publication;`) || /release-candidate|\[BEFORE PUBLICATION\]|DRAFT|<!--/.test(markdown)) throw new Error(`Unreleased current legal document: ${slug}`);
   currentLegalBodies[slug] = marked.parse(markdown.replace(/^# .*\n/, ""));
 }
-currentLegalBodies["terms-privacy"] = combinedLegalBody(currentLegalBodies);
+// The Terms keep their own version, so their links to the other documents are brought up to date here.
+currentLegalBodies["terms-privacy"] = combinedLegalBody(currentLegalBodies)
+  .replace(/\/legal\/[^/"]+\/(terms|privacy|photo-improvement|ai-processing)\//g, (_, slug) => `/legal/${currentLegalVersions[slug]}/${slug}/`);
 for (const [slug, body] of Object.entries(currentLegalBodies)) {
   const title = legalTitles[slug] ?? "Terms of Use and Privacy Policy";
   routes.push([slug, title, body], [`legal/${currentLegalVersions[slug]}/${slug}`, title, body]);
@@ -201,14 +203,8 @@ const creditBody = `<p>These photos illustrate Visual Plate’s app screens and 
 routes.push(["credits", "Photo credits", creditBody]);
 for (const [slug, title, body] of routes) {
   // Current pages use the forwarding alias; pinned consent documents retain their original bytes.
-  // AI processing retains the active consent snapshot; the new Photo explanation does not replace app consent.
-  const optionalSnapshot = slug === "ai-processing"
-    ? await readFile(new URL(`public/legal/2026-10-24-domain/${slug}/index.html`, root), "utf8")
-    : null;
-  const currentOptionalBody = optionalSnapshot?.match(/<main><h1>[^<]*<\/h1>([\s\S]*)<\/main>/)?.[1];
-  if (optionalSnapshot && !currentOptionalBody) throw new Error(`Invalid optional notice snapshot: ${slug}`);
+  // A newer current page explains the practice; it does not replace the notice the app recorded consent to.
   const websiteAnalyticsNotice = `<h2>Website analytics</h2><p>Our website uses Vercel Web Analytics to measure visits and page views in aggregate, including referral sources, approximate location, and browser and device information. It does not use analytics cookies or advertising identifiers, and we do not send account details, menu photos or menu text. We remove query strings and fragments from page URLs before sending page views. This website measurement is separate from optional analytics in the iPhone app. Vercel processes network information to provide this service. See <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics privacy information</a>.</p>`;
-  const currentBody = currentOptionalBody ?? body;
   const pageSeo = slug.startsWith("legal/") ? null : seo.pages[slug];
   if (!slug.startsWith("legal/") && !pageSeo) throw new Error(`Missing SEO metadata: ${slug}`);
   const page = slug.startsWith("legal/") ? "" : shell
@@ -218,7 +214,7 @@ for (const [slug, title, body] of routes) {
     )
     .replace(
       /<main id="main">[\s\S]*?<\/main>/,
-      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${currentBody.replaceAll("visualplate800@gmail.com", content.support.email).replace(/\/legal\/2026-12-(?:03|15)\/(terms|privacy|photo-improvement)\//g, "/$1/")}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
+      `<main id="main" class="legal-main wrap"><p class="eyebrow">VISUAL PLATE</p><h1>${escape(title)}</h1>${slug === "analytics" ? websiteAnalyticsNotice : ""}${body.replaceAll("visualplate800@gmail.com", content.support.email).replace(/\/legal\/2026-1[02]-[^/"]+\/(terms|privacy|photo-improvement|ai-processing)\//g, "/$1/")}<a class="back-link" href="/">← Back to Visual Plate</a></main>`,
     );
   // Stable consent shell: subsequent landing-page changes must not alter its hash.
   const immutablePage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} — Visual Plate</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#242424;max-width:780px;margin:auto;padding:28px 20px}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}a{color:#a13224;overflow-wrap:anywhere}@media(max-width:540px){table{display:block;overflow-x:auto}}</style></head><body><main><h1>${escape(title)}</h1>${body}</main></body></html>\n`;
