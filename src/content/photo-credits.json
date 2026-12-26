@@ -58,5 +58,95 @@
     "usage": "iPhone results and Library screenshots. App Store images.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example.",
     "checkedOn": "2026-12-13"
+  },
+  {
+    "dish": "Karaage",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_karaage_003.jpg",
+    "creator": "Ocdp",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "usage": "App Store images: results screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Yakitori",
+    "source": "https://commons.wikimedia.org/wiki/File:Yakitori_-_Tora.jpg",
+    "creator": "Francesc Fort",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store images: results and Story screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Gyoza",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyoza_no_Antei_-_3.jpg",
+    "creator": "Enming Yan / 闫恩铭",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store images: results and Story screenshots, and the cut-out plate on the table.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface; cut out, darkened and placed on an illustrated table for the App Store.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Nasu Dengaku",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasu_dengaku_(15284831066).jpg",
+    "creator": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "usage": "App Store images: results and dish detail screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Oyakodon",
+    "source": "https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg",
+    "creator": "Ocdp",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "usage": "App Store images: results, dish detail, Library and Story screenshots.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Pizza Margherita",
+    "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+    "creator": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "usage": "App Store images: Library screenshot and the cut-out pizza on the table.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface; cut out, darkened and placed on an illustrated table for the App Store.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Pad Thai",
+    "source": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "creator": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "usage": "App Store images: Library screenshot and the cut-out plate on the table.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface; cut out, darkened and placed on an illustrated table for the App Store.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Paella",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg",
+    "creator": "Jan Harenburg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store images: Library screenshot.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Khao Soi",
+    "source": "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg",
+    "creator": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store images: Library screenshot.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-26"
   }
 ]
