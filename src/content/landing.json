@@ -344,22 +344,22 @@
       {
         "id": "terracotta",
         "label": "Terracotta",
-        "alt": "Tacos al pastor photo with cream brackets on a terracotta background"
+        "alt": "Oyakodon photo with cream brackets on a terracotta background"
       },
       {
         "id": "cozy",
         "label": "Cozy",
-        "alt": "Tacos al pastor photo surrounded by hand-drawn cutlery on a light background"
+        "alt": "Gyoza photo surrounded by hand-drawn cutlery on a light background"
       },
       {
         "id": "instant",
         "label": "Instant",
-        "alt": "Tacos al pastor photo in a white instant-print frame with a handwritten title"
+        "alt": "Yakitori photo in a white instant-print frame with a handwritten title"
       },
       {
         "id": "diary",
         "label": "Diary",
-        "alt": "Three framed photos labeled Tacos al pastor, Enchiladas verdes and Chilaquiles"
+        "alt": "Three framed photos labeled Gyoza, Yakitori and Oyakodon"
       }
     ]
   }
