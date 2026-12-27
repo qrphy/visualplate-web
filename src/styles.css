@@ -1374,7 +1374,7 @@ body:has(.hero) .header:not(.is-scrolled) nav a:hover {
  .dish-band {border-radius:32px;}
  .dish-band-photo {inset:96px 0 auto;height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 80%,transparent);}
  .dish-band::before {display:none;}
- .dish-band .wrap {min-height:800px;padding-block:52px 24px;}
+ .dish-band .wrap {min-height:732px;padding-block:52px 24px;}
 }
 
 /* Four finished stories, all in view; on narrow screens a finger moves through them. */

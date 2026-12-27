@@ -140,11 +140,6 @@ for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics"
     if (createHash("sha256").update(bytes).digest("hex") !== expectedHash) throw new Error(`Immutable notice changed: ${version}/${slug}`);
   }
 }
-await cp(new URL("src/review/", root), new URL("review/", out), {
-  recursive: true,
-  // Legal release candidates are local review material, not active public policies.
-  filter: (source) => !source.includes("/src/review/legal"),
-});
 await cp(new URL("src/styles.css", root), new URL("styles.css", out));
 await cp(new URL("src/site.js", root), new URL("site.js", out));
 await cp(new URL("src/web-analytics.js", root), new URL("web-analytics.js", out));
@@ -176,7 +171,6 @@ for (const [slug, title] of Object.entries(legalTitles)) {
   if (!markdown.includes(slug === "privacy" ? "Effective: 23 October 2026" : "Effective: 21 October 2026") || /release-candidate|\[BEFORE PUBLICATION\]/.test(markdown)) throw new Error(`Unreleased legal document: ${slug}`);
   const body = marked.parse(markdown.replace(/^# .*\n/, ""));
   legalBodies[slug] = body;
-  if (!currentLegalSlugs.includes(slug)) routes.push([slug, title, body]);
 }
 const combinedLegalBody = (bodies) => `<h2>Terms of Use</h2>${bodies.terms}<hr><h2>Privacy Policy</h2>${bodies.privacy}`;
 for (const [slug, body] of Object.entries({ ...legalBodies, "terms-privacy": combinedLegalBody(legalBodies) })) {
@@ -196,6 +190,12 @@ for (const [slug, body] of Object.entries(currentLegalBodies)) {
   const title = legalTitles[slug] ?? "Terms of Use and Privacy Policy";
   routes.push([slug, title, body], [`legal/${currentLegalVersions[slug]}/${slug}`, title, body]);
 }
+// The current analytics notice exists only as the pinned page the app records consent to, so its text is read from there.
+const analyticsVersion = "2026-12-04";
+const analyticsPage = await readFile(new URL(`public/legal/${analyticsVersion}-analytics/analytics/index.html`, root), "utf8");
+const analyticsBody = analyticsPage.match(/<main>\s*<h1>Analytics Notice<\/h1>([\s\S]*?)<\/main>/)?.[1];
+if (!analyticsBody?.includes(`Version: ${analyticsVersion}.`)) throw new Error("Current analytics notice not found");
+routes.push(["analytics", legalTitles.analytics, analyticsBody]);
 const photoCredits = JSON.parse(await readFile(new URL("src/content/photo-credits.json", root), "utf8"));
 const creditBody = `<p>These photos illustrate Visual Plate’s app screens and story templates. They are sample photos, not user submissions. App screens were captured in the simulator; they do not demonstrate a physical camera capture.</p>
   ${photoCredits.map(photo => `<section><h2>${escape(photo.dish)}</h2><p>Photo: ${escape(photo.creator === "Grueslayer" ? "Grueslayer @Wikipedia" : photo.creator)}. <a href="${escape(photo.source)}">Original photograph and source</a> · <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>.</p><p>${escape(photo.usage)}</p><p>Changes by Visual Plate: ${escape(photo.changes)}</p>${photo.license.startsWith("CC BY-SA ") ? `<p>The adapted photograph is available under <a href="${escape(photo.license_url)}">${escape(photo.license)}</a>, with no additional restrictions on that licensed material.</p>` : ""}</section>`).join("\n")}
