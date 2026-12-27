@@ -62,7 +62,7 @@
     .phone {
       position: absolute;
       left: 684px;
-      top: 44px;
+      top: 22px;
       width: 456px;
       aspect-ratio: 1350 / 2760;
     }
@@ -73,11 +73,30 @@
       height: 100%;
     }
     .phone .screen {
+      position: absolute;
       left: 5.333%;
       top: 2.5%;
       width: 89.334%;
       height: 95%;
       border-radius: 14.6% / 6.72%;
+      overflow: hidden;
+    }
+    /* The result rows sit at the same places as in the opening scene (src/styles.css, .scene-results). */
+    .phone .screen i {
+      position: absolute;
+      left: 4.975%;
+      top: 37.49%;
+      width: 90.05%;
+      height: 12.166%;
+      background: url("../public/hero/rows.webp") 0 0 / 100% 500% no-repeat;
+    }
+    .phone .screen i:nth-of-type(2) {
+      top: 51.03%;
+      background-position-y: 25%;
+    }
+    .phone .screen i:nth-of-type(3) {
+      top: 64.569%;
+      background-position-y: 50%;
     }
   </style>
   <body>
@@ -87,7 +106,7 @@
       <p>Menu scanner for iPhone</p>
     </div>
     <div class="phone">
-      <img class="screen" src="../public/screens/results-current.webp" alt="" />
+      <div class="screen"><img src="../public/hero/results.webp" alt="" /><i></i><i></i><i></i></div>
       <img src="../public/brand/iphone-18-pro-silver.webp" alt="" />
     </div>
   </body>

@@ -13,7 +13,7 @@
 <text x="122" y="569" font-size="17" font-weight="700" class="white">Coming to the App Store</text>
 <text x="100" y="626" font-size="16" font-weight="400" class="muted">Your first 5 dishes free with an account.</text>
 <rect x="835" y="153" width="490" height="494" rx="64" fill="#fdede7"/>
-<image href="../brand/chef.png" x="960" y="175" width="280" height="280"/>
+<image href="../brand/app-icon.png" x="960" y="175" width="280" height="280"/>
 <rect x="876" y="441" width="405" height="151" rx="24" fill="white"/>
 <text x="907" y="487" font-size="13" font-weight="700" class="muted">MENU → DISH DISCOVERY</text>
 <text x="907" y="532" font-size="26" font-weight="800" class="">A little less menu mystery.</text>

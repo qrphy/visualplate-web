@@ -14,7 +14,7 @@
 <text x="24" y="457" font-size="14" font-weight="400" class="muted">Your first 5 dishes free with an</text>
 <text x="24" y="483" font-size="14" font-weight="400" class="muted">account.</text>
 <rect x="24" y="505" width="342" height="335" rx="40" fill="#fdede7"/>
-<image href="../brand/chef.png" x="88" y="520" width="215" height="215"/>
+<image href="../brand/app-icon.png" x="88" y="520" width="215" height="215"/>
 <rect x="59" y="719" width="272" height="91" rx="18" fill="white"/>
 <text x="79" y="752" font-size="12" font-weight="700" class="muted">MENU → DISH DISCOVERY</text>
 <text x="79" y="785" font-size="18" font-weight="700" class="">A little less menu mystery.</text>
