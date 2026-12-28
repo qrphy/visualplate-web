@@ -133,7 +133,7 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await cp(new URL("public/", root), out, { recursive: true });
 // Contact-only revision: preserve the exact document shown during consent.
-for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics", "2026-12-15", "2026-12-20"]) {
+for (const version of ["2026-10-24-domain", "2026-12-03", "2026-12-04-analytics", "2026-12-15", "2026-12-20", "2026-12-26"]) {
   const hashes = JSON.parse(await readFile(new URL(`src/legal/${version}/sha256.json`, root), "utf8"));
   for (const [slug, expectedHash] of Object.entries(hashes)) {
     const bytes = await readFile(new URL(`public/legal/${version}/${slug}/index.html`, root));
@@ -156,7 +156,7 @@ const privacyVersion = "2026-10-23-email";
 const privacyHashes = JSON.parse(await readFile(new URL(`src/legal/${privacyVersion}/sha256.json`, root), "utf8"));
 const pinnedLegalHashes = JSON.parse(await readFile(new URL(`src/legal/${legalVersion}/sha256.json`, root), "utf8"));
 // Each current document keeps its own version; only a changed text gets a new one.
-const currentLegalVersions = { terms: "2026-12-15", privacy: "2026-12-26", "photo-improvement": "2026-12-03", "ai-processing": "2026-12-26", "terms-privacy": "2026-12-26" };
+const currentLegalVersions = { terms: "2026-12-15", privacy: "2026-12-28", "photo-improvement": "2026-12-03", "ai-processing": "2026-12-26", "terms-privacy": "2026-12-28" };
 const currentLegalSlugs = Object.keys(currentLegalVersions);
 const currentLegalHashes = {};
 for (const [slug, version] of Object.entries(currentLegalVersions)) {
