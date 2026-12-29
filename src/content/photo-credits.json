@@ -148,5 +148,15 @@
     "usage": "Website: Library screen. App Store: Library screenshots.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
     "checkedOn": "2026-12-26"
+  },
+  {
+    "dish": "Hitsumabushi",
+    "source": "https://commons.wikimedia.org/wiki/File:Hitsumabushi_by_Daikantei.jpg",
+    "creator": "Miyuki Meinaka",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "usage": "App Store: header from version 1.0.7.",
+    "changes": "Cropped and resized; colors warmed, the picture darkened behind the text, and the dish name added in Japanese and English.",
+    "checkedOn": "2026-12-30"
   }
 ]
