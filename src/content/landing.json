@@ -44,9 +44,9 @@
   "features": {
     "title": "Explore dishes before you order.",
     "items": [
-      "Explore dishes from a menu",
-      "Keep opened results in your Library",
-      "Make it yours with premium characters and app icons"
+      "See dish photos and short English explanations",
+      "Check typical ingredients, possible allergens and estimated nutrition",
+      "Sort saved dishes into folders in your Library"
     ]
   },
   "plans": {
@@ -62,10 +62,30 @@
         "currency": "USD",
         "billingPeriod": "month",
         "features": [
-          "See dish photos and understand what’s on the menu",
-          "Explore typical ingredients, origins and available nutrition notes",
-          "Save favorites and reopen them in your Library at no extra cost",
-          "Make it yours with all profile characters and app icons"
+          {
+            "title": "Dish photos",
+            "body": "See what a dish looks like before you order it."
+          },
+          {
+            "title": "English explanations",
+            "body": "A short line in plain English tells you what each dish is."
+          },
+          {
+            "title": "Ingredients and allergens",
+            "body": "Typical ingredients and possible allergens, so you know what to ask the staff."
+          },
+          {
+            "title": "Estimated nutrition",
+            "body": "Calories, protein, carbs and fat for a typical serving, when available."
+          },
+          {
+            "title": "Library and folders",
+            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+          },
+          {
+            "title": "Characters and app icons",
+            "body": "Choose any profile character and app icon."
+          }
         ],
         "audience": "For a few new favorites."
       },
@@ -78,10 +98,30 @@
         "currency": "USD",
         "billingPeriod": "year",
         "features": [
-          "See dish photos and understand what’s on the menu",
-          "Explore typical ingredients, origins and available nutrition notes",
-          "Save favorites and reopen them in your Library at no extra cost",
-          "Make it yours with all profile characters and app icons"
+          {
+            "title": "Dish photos",
+            "body": "See what a dish looks like before you order it."
+          },
+          {
+            "title": "English explanations",
+            "body": "A short line in plain English tells you what each dish is."
+          },
+          {
+            "title": "Ingredients and allergens",
+            "body": "Typical ingredients and possible allergens, so you know what to ask the staff."
+          },
+          {
+            "title": "Estimated nutrition",
+            "body": "Calories, protein, carbs and fat for a typical serving, when available."
+          },
+          {
+            "title": "Library and folders",
+            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+          },
+          {
+            "title": "Characters and app icons",
+            "body": "Choose any profile character and app icon."
+          }
         ],
         "audience": "Standard for a whole year, paid once."
       },
@@ -94,10 +134,30 @@
         "currency": "USD",
         "billingPeriod": "month",
         "features": [
-          "See dish photos and understand what’s on the menu",
-          "Explore typical ingredients, origins and available nutrition notes",
-          "Save favorites and reopen them in your Library at no extra cost",
-          "Make it yours with all profile characters and app icons"
+          {
+            "title": "Dish photos",
+            "body": "See what a dish looks like before you order it."
+          },
+          {
+            "title": "English explanations",
+            "body": "A short line in plain English tells you what each dish is."
+          },
+          {
+            "title": "Ingredients and allergens",
+            "body": "Typical ingredients and possible allergens, so you know what to ask the staff."
+          },
+          {
+            "title": "Estimated nutrition",
+            "body": "Calories, protein, carbs and fat for a typical serving, when available."
+          },
+          {
+            "title": "Library and folders",
+            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+          },
+          {
+            "title": "Characters and app icons",
+            "body": "Choose any profile character and app icon."
+          }
         ],
         "audience": "For more stops along the way."
       }
@@ -109,7 +169,8 @@
     ],
     "countNote": "Each dish from a new scan counts, not each menu photo.",
     "releaseNote": "Plans need a Visual Plate account and renew monthly or yearly until canceled. With Standard Yearly, your 100 dishes renew every month. Unused dishes don’t roll over. These are US App Store prices; the app shows your local price before you buy.",
-    "sharedTitle": "Every plan includes"
+    "sharedTitle": "What every plan includes",
+    "sharedBody": "Plans differ only in how many dishes you can open and how you pay."
   },
   "faq": [
     {
@@ -133,6 +194,14 @@
       "a": "All plans include the same features. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$39.99 per year, billed once. Plus includes 300 dish results for US$14.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
     },
     {
+      "q": "What do I see for each dish?",
+      "a": "A photo, a short explanation in English, typical ingredients and possible allergens. Many dishes also show estimated calories, protein, carbs and fat for a typical serving. Photos show the typical dish, not the restaurant’s own plate."
+    },
+    {
+      "q": "Can I sort the dishes I save?",
+      "a": "Yes. Create folders in your Library, such as “Holiday in Paris” or “Try at home”, and add a saved dish to as many as you like. When you save different kinds of dishes, you can also filter them by food, desserts and drinks."
+    },
+    {
       "q": "Can I revisit results after my subscription ends?",
       "a": "Yes. Your previously opened results remain accessible after your subscription expires. Opening new results requires available allowance."
     },
@@ -143,6 +212,10 @@
     {
       "q": "Can I rely on the app for allergies?",
       "a": "Dish information and images are for discovery and may not match the restaurant’s preparation. Confirm ingredients, allergens and dietary needs directly with the restaurant."
+    },
+    {
+      "q": "How accurate is the nutrition information?",
+      "a": "It is an estimate for a typical serving, based on common recipes and food composition data. The restaurant’s recipe and portion can differ, so do not use it for medical or dietary decisions."
     }
   ],
   "closing": {
@@ -292,7 +365,7 @@
   "seo": {
     "home": {
       "title": "Visual Plate: Menu Scanner App – See Dishes Before You Order",
-      "description": "Scan a restaurant menu with your iPhone and see dish images and short descriptions before you order. Save favourites in your Library. Download on the App Store."
+      "description": "Scan a restaurant menu with your iPhone to see dish photos, short English explanations and estimated nutrition before you order. Save favorites in folders."
     },
     "appStoreName": "Visual Plate: Menu Scanner",
     "imageAlt": "Visual Plate menu scanner for iPhone showing menu results with dish images",

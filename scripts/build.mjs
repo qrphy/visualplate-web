@@ -62,7 +62,7 @@ const plans = content.plans.items.map((plan, index) => {
     <p class="plan-allowance">${escape(plan.monthlyDishAllowance)} dishes a month</p>
   </article>`;
 }).join("\n");
-const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><ul>${content.plans.items[0].features.map(feature => `<li>${escape(feature)}</li>`).join("")}</ul></div>`;
+const sharedFeatures = `<div class="plan-shared"><h3>${escape(content.plans.sharedTitle)}</h3><p>${escape(content.plans.sharedBody)}</p><ul>${content.plans.items[0].features.map(({ title, body }) => `<li><strong>${escape(title)}</strong><span>${escape(body)}</span></li>`).join("")}</ul></div>`;
 
 const stories = content.stories;
 if (stories.templates.map(({ id }) => id).join(",") !== "terracotta,cozy,instant,diary") {

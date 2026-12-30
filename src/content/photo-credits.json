@@ -5,7 +5,7 @@
     "creator": "William Neuheisel",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "usage": "Website: Library screen. App Store: Library screenshots.",
+    "usage": "App Store: Library screenshots.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
     "checkedOn": "2026-12-13"
   },
@@ -85,8 +85,8 @@
     "creator": "Enming Yan / 闫恩铭",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "usage": "Website: the plate on the table and the results screen in the opening scene, the ingredients card, and the Cozy and Diary story examples. App Store: results and Story screenshots, and the cut-out plate on the table.",
-    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out, darkened and placed on an illustrated table; cut out for the website’s ingredients card.",
+    "usage": "Website: the plate on the table and the results screen in the opening scene, the nutrition card, the Library screen, and the Cozy and Diary story examples. App Store: results and Story screenshots, and the cut-out plate on the table.",
+    "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out, darkened and placed on an illustrated table; cut out for the website’s nutrition card.",
     "checkedOn": "2026-12-26"
   },
   {
@@ -105,7 +105,7 @@
     "creator": "Ocdp",
     "license": "CC0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "usage": "Website: results and dish detail screens, the dish card, the iPhone Duo screen, the Library screen, and the Terracotta and Diary story examples. App Store: results, dish detail, Library and Story screenshots.",
+    "usage": "Website: results and dish detail screens, the dish card, the iPhone Duo screen, the Library screen and its Tokyo trip folder, and the Terracotta and Diary story examples. App Store: results, dish detail, Library and Story screenshots.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface or story example; cut out for the website’s dish card.",
     "checkedOn": "2026-12-26"
   },
@@ -115,7 +115,7 @@
     "creator": "Bex Walton from London, England",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "usage": "Website: Library screen. App Store: Library screenshots and the cut-out pizza on the table.",
+    "usage": "Website: the Try at home folder on the Library screen. App Store: Library screenshots and the cut-out pizza on the table.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface; cut out, darkened and placed on an illustrated table for the App Store.",
     "checkedOn": "2026-12-26"
   },
@@ -125,7 +125,7 @@
     "creator": "Takeaway",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "usage": "Website: Library screen and saved dish card. App Store: Library screenshots and the cut-out plate on the table.",
+    "usage": "App Store: Library screenshots and the cut-out plate on the table.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface; cut out, darkened and placed on an illustrated table for the App Store.",
     "checkedOn": "2026-12-26"
   },
@@ -135,7 +135,7 @@
     "creator": "Jan Harenburg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "usage": "Website: Library screen. App Store: Library screenshots.",
+    "usage": "App Store: Library screenshots.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
     "checkedOn": "2026-12-26"
   },
@@ -145,7 +145,7 @@
     "creator": "Chainwit.",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "usage": "Website: Library screen. App Store: Library screenshots.",
+    "usage": "App Store: Library screenshots.",
     "changes": "Cropped to fit the app or story layout, resized and compressed; embedded in a Visual Plate interface.",
     "checkedOn": "2026-12-26"
   },
@@ -157,6 +157,26 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "usage": "App Store: header from version 1.0.7.",
     "changes": "Cropped and resized; colors warmed, the picture darkened behind the text, and the dish name added in Japanese and English.",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "dish": "Macaron",
+    "source": "https://commons.wikimedia.org/wiki/File:Macarons,_French_made_mini_cakes.JPG",
+    "creator": "Nicolas Halftermeyer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "usage": "Website: Library screen and its Holiday in Paris folder.",
+    "changes": "Cropped to fit the app layout, resized and compressed; embedded in a Visual Plate interface.",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "dish": "Croque-madame",
+    "source": "https://commons.wikimedia.org/wiki/File:Croque-madame_02.jpg",
+    "creator": "Arnaud 25",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "usage": "Website: Library screen.",
+    "changes": "Cropped to fit the app layout, resized and compressed; embedded in a Visual Plate interface.",
     "checkedOn": "2026-12-30"
   }
 ]

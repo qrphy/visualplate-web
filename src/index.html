@@ -125,15 +125,21 @@
               <h3>Know what’s <br />in your dish</h3>
               <img class="shot-name" src="/cutouts/gyoza-name.svg" width="1954" height="776" loading="lazy" alt="" />
               <img class="shot-plate" src="/cutouts/gyoza.webp" width="900" height="848" loading="lazy" alt="A plate of gyoza" />
-              <div class="shot-card"><strong>Typical ingredients</strong><span>gyoza wrappers, minced pork, napa cabbage, garlic chives, garlic, ginger, soy sauce, sesame oil, salt, pepper, vegetable oil, water, vinegar</span></div>
+              <div class="shot-card shot-facts">
+                <strong>Estimated nutrition</strong>
+                <p><b>410 kcal</b> 6 pan-fried dumplings</p>
+                <dl><div><dt>Protein</dt><dd>25 g</dd></div><div><dt>Carbs</dt><dd>42 g</dd></div><div><dt>Fat</dt><dd>16 g</dd></div></dl>
+                <strong>Possible allergens</strong>
+                <span>gluten, soy, sesame, mustard</span>
+              </div>
             </li>
             <li class="shot shot-library">
               <h3>Keep the dishes <br />you discover</h3>
-              <div class="shot-phone device"><img src="/screens/library-saved.webp" width="804" height="1748" loading="lazy" alt="Saved Library listing dishes from different cuisines with their photos" /></div>
-              <img class="shot-row" src="/cutouts/saved-row.webp" width="858" height="228" loading="lazy" alt="" />
+              <div class="shot-phone device"><img src="/screens/library-saved.webp" width="804" height="1748" loading="lazy" alt="Saved Library with the folders Holiday in Paris, Tokyo trip and Try at home, filters for food, desserts and drinks, and a list of saved dishes" /></div>
+              <img class="shot-row" src="/cutouts/folders.webp" width="858" height="379" loading="lazy" alt="" />
             </li>
           </ul>
-          <p class="shots-note wrap">Confirm restaurant-specific ingredients and allergens with staff.</p>
+          <p class="shots-note wrap">Nutrition is an estimate for a typical serving. Recipes vary, so confirm ingredients and allergens with staff.</p>
           <div class="tour-every-screen wrap" aria-labelledby="every-screen-title">
             <div><h3 id="every-screen-title">Made for every screen.</h3><p>Enjoy Visual Plate on iPhone and the expanded iPhone Duo display.</p></div>
             <figure><img class="duo-wide" src="/screens/duo/open-detail.webp" width="1400" height="1017" loading="lazy" alt="Oyakodon dish detail with its Japanese name on the expanded iPhone Duo display, shown inside its device frame"></figure>
@@ -142,9 +148,15 @@
         <section class="dish-band" aria-labelledby="dish-band-title">
           <picture><source media="(max-width: 700px)" srcset="/screens/yakitori-tall.webp" width="1100" height="1100" /><img class="dish-band-photo" src="/screens/yakitori-wide.webp" width="2400" height="1349" loading="lazy" alt="Glazed yakitori skewers with sesame seeds" /></picture>
           <div class="wrap">
-            <h2 id="dish-band-title">Make sense of <br />unfamiliar dishes.</h2>
+            <div class="dish-band-copy">
+              <h2 id="dish-band-title">Make sense of <br />unfamiliar dishes.</h2>
+              <p>Dish names come with a short explanation in plain English.</p>
+            </div>
             <div class="dish-band-card">
-              <h3>Yakitori</h3><p class="dish-band-local" lang="ja">焼き鳥</p>
+              <p class="dish-band-label">On the menu</p>
+              <p class="dish-band-local" lang="ja">焼き鳥</p>
+              <p class="dish-band-label">In Visual Plate</p>
+              <h3>Yakitori</h3>
               <p>Chicken grilled on skewers with a savory-sweet sauce.</p>
               <h4>Typical ingredients</h4><p>chicken, spring onion, soy sauce, sugar, mirin</p>
               <small>Based on typical ingredients. Recipes vary.</small>
@@ -171,10 +183,10 @@
             <div class="plans-copy">
               <h2 id="plans-title">{{PLAN_TITLE}}</h2>
               <p>{{PLAN_BODY}}</p>
-              {{SHARED_FEATURES}}
             </div>
             <div class="plan-grid">{{PLANS}}</div>
             <p class="plan-note"><strong>{{PLAN_COUNT}}</strong> {{PLAN_NOTE}}</p>
+            {{SHARED_FEATURES}}
           </div>
         </section>
         <section
