@@ -79,8 +79,8 @@
             "body": "Calories, protein, carbs and fat for a typical serving, when available."
           },
           {
-            "title": "Library and folders",
-            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+            "title": "Folders in your Library",
+            "body": "Sort saved dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
           },
           {
             "title": "Characters and app icons",
@@ -115,8 +115,8 @@
             "body": "Calories, protein, carbs and fat for a typical serving, when available."
           },
           {
-            "title": "Library and folders",
-            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+            "title": "Folders in your Library",
+            "body": "Sort saved dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
           },
           {
             "title": "Characters and app icons",
@@ -151,8 +151,8 @@
             "body": "Calories, protein, carbs and fat for a typical serving, when available."
           },
           {
-            "title": "Library and folders",
-            "body": "Save dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
+            "title": "Folders in your Library",
+            "body": "Sort saved dishes into folders like “Holiday in Paris”, and reopen them without using your allowance."
           },
           {
             "title": "Characters and app icons",
@@ -170,12 +170,12 @@
     "countNote": "Each dish from a new scan counts, not each menu photo.",
     "releaseNote": "Plans need a Visual Plate account and renew monthly or yearly until canceled. With Standard Yearly, your 100 dishes renew every month. Unused dishes don’t roll over. These are US App Store prices; the app shows your local price before you buy.",
     "sharedTitle": "What every plan includes",
-    "sharedBody": "Plans differ only in how many dishes you can open and how you pay."
+    "sharedBody": "Folders, all characters and all app icons are part of a plan. Your 5 free dishes open with the same dish details."
   },
   "faq": [
     {
       "q": "What do I get for free?",
-      "a": "Create an eligible new account to receive a one-time allowance for 5 dish results. This is not a recurring allowance or an automatically renewing subscription trial."
+      "a": "Create an eligible new account to receive a one-time allowance for 5 dish results. This is not a recurring allowance or an automatically renewing subscription trial. Each free dish opens with the same dish details as in a plan."
     },
     {
       "q": "Does one menu use one allowance?",
@@ -191,7 +191,7 @@
     },
     {
       "q": "How do the plans differ?",
-      "a": "All plans include the same features. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$39.99 per year, billed once. Plus includes 300 dish results for US$14.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
+      "a": "All plans include the same features, including folders. Standard includes 100 dish results for US$6.99 per month. Standard Yearly includes the same 100 dish results each month for US$39.99 per year, billed once. Plus includes 300 dish results for US$14.99 per month. Prices vary by country or region; the app shows your local App Store price before purchase. Failed recognition does not use a dish allowance, and rereading an opened result does not use another allowance."
     },
     {
       "q": "What do I see for each dish?",
@@ -199,7 +199,7 @@
     },
     {
       "q": "Can I sort the dishes I save?",
-      "a": "Yes. Create folders in your Library, such as “Holiday in Paris” or “Try at home”, and add a saved dish to as many as you like. When you save different kinds of dishes, you can also filter them by food, desserts and drinks."
+      "a": "Yes, folders are part of every plan. Create them in your Library, such as “Holiday in Paris” or “Try at home”, and add a saved dish to as many as you like."
     },
     {
       "q": "Can I revisit results after my subscription ends?",
